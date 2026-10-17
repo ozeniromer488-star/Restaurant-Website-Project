@@ -6,6 +6,7 @@
     --primary-dark: #962d22;      /* Buton hover halleri için koyu kırmızı */
     --secondary-color: #f39c12;   /* Sıcak turuncu / vurgu rengi */
     --dark-color: #2c3e50;        /* Yazılar ve header için koyu lacivert/gri */
+   --middle-color: #f1f5f9; 
     --light-color: #f8f9fa;       /* Arka planlar için açık gri */
     --white: #ffffff;
     --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -529,13 +530,12 @@ body {
     border-bottom: 1px solid var(--border-color);
 }
 
-.nutrition-table th {
-    background-color: var(--dark-color);
-    color: var(--white);
-}
-
 .nutrition-table tbody tr:nth-child(even) {
     background-color: #ffffff;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+.nutrition-table tbody tr:nth-child(odd) {
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 
@@ -706,5 +706,7 @@ body {
 }
 
 .nutrition-table tbody tr:hover {
-    background-color: #f1f5f9;
+    background-color: var(--middle-color);
+    border: 1px solid rgb(163, 190, 206);
+    box-shadow: inset 0 0 0 1px rgb(163, 190, 206);
 }
