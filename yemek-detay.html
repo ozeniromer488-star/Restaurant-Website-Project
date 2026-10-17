@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Durağı | Yemek Detayı</title>
+    <!-- Ortak CSS Dosyamız -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ORTAK HEADER (SİTE ÜST MENÜSÜ) -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🍴 Lezzet Durağı</a>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="menu.html">Menümüz</a></li>
+                    <li><a href="yemek-detay.html" class="active">Günün Yemeği</a></li>
+                    <li><a href="rezervasyon.html">Masa Rezerve Et</a></li>
+                    <li><a href="subeler.html">Şubeler & Saatler</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SAYFA BAŞLIK ALANI -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Yemek Detayı & Besin Değerleri</h1>
+                <p>Seçilen lezzetin tüm malzemeleri, porsiyon seçenekleri ve besin değerleri.</p>
+            </div>
+        </section>
+
+        <!-- YEMEK DETAY ANA İÇERİK -->
+        <section class="food-detail-container container">
+            
+            <!-- SOL KOLON: Görsel ve Alerjen Uyarısı -->
+            <div class="detail-media">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Izgara Kuzu Pirzola" class="detail-img">
+                
+                <!-- ALERJEN UYARI KUTUSU -->
+                <div class="allergen-box">
+                    <h4>⚠️ Alerjen Uyarısı</h4>
+                    <div class="allergen-tags">
+                        <span class="badge badge-warning">Gluten İçerebilir</span>
+                        <span class="badge badge-info">Süt Ürünü (Tereyağı)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAĞ KOLON: Başlık, Porsiyon, İçindekiler ve Besin Tablosu -->
+            <div class="detail-info">
+                <span class="category-tag">Ana Yemekler</span>
+                <h2>Izgara Kuzu Pirzola</h2>
+                <p class="dish-intro">Özel baharat tuzu ve sızma zeytinyağı ile 24 saat marine edilmiş, odun kömüründe pişirilmiş kuzu pirzola.</p>
+
+                <!-- PORSİYON SEÇİMİ -->
+                <div class="portion-selector">
+                    <label for="portion"><strong>Porsiyon Seçimi:</strong></label>
+                    <select id="portion" name="portion" class="form-select">
+                        <option value="1">Tek Porsiyon (250g) - 480 ₺</option>
+                        <option value="1.5">1.5 Porsiyon (375g) - 680 ₺</option>
+                        <option value="2">Çift Porsiyon (500g) - 890 ₺</option>
+                    </select>
+                </div>
+
+                <!-- 1. İÇİNDEKİLER / MALZEMELER LİSTESİ -->
+                <div class="ingredients-block">
+                    <h3>🥗 İçindekiler & Malzemeler</h3>
+                    <ul class="ingredients-list">
+                        <li>Taze Kuzu Pirzola (250g)</li>
+                        <li>Sızma Zeytinyağı & Deniz Tuzu</li>
+                        <li>Taze Biberiye & Kekik</li>
+                        <li>Közlenmiş Çeri Domates ve Biber</li>
+                        <li>Ev Yapımı Tereyağlı Patates Püresi</li>
+                    </ul>
+                </div>
+
+                <!-- 2. BESİN DEĞERLERİ TABLOSU -->
+                <div class="nutrition-block">
+                    <h3>📊 Besin Değerleri (100g İçin)</h3>
+                    <table class="nutrition-table">
+                        <thead>
+                            <tr>
+                                <th>Besin Öğesi</th>
+                                <th>Miktar</th>
+                                <th>Günlük İhtiyaç (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Kalori (Enerji)</td>
+                                <td><strong>280 kcal</strong></td>
+                                <td>%14</td>
+                            </tr>
+                            <tr>
+                                <td>Protein</td>
+                                <td><strong>24 g</strong></td>
+                                <td>%48</td>
+                            </tr>
+                            <tr>
+                                <td>Yağ (Toplam)</td>
+                                <td><strong>20 g</strong></td>
+                                <td>%28</td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;&nbsp;↳ Doymuş Yağ</td>
+                                <td>8 g</td>
+                                <td>%40</td>
+                            </tr>
+                            <tr>
+                                <td>Karbonhidrat</td>
+                                <td><strong>2 g</strong></td>
+                                <td>%1</td>
+                            </tr>
+                            <tr>
+                                <td>Sodyum (Tuz)</td>
+                                <td><strong>350 mg</strong></td>
+                                <td>%15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ORTAK FOOTER (SİTE ALTI) -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Lezzet Durağı Restoranı. Tüm Hakları Saklıdır.</p>
+            <p><small>İnternet Programlama Ders Projesi - 4. Grup (Aslı, Muhammet, Ömer, Yusuf)</small></p>
+        </div>
+    </footer>
+
+</body>
+</html>

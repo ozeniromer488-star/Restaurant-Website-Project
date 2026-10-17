@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Durağı | Detaylı Menümüz</title>
+    <!-- Ortak CSS Dosyamız -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ORTAK HEADER (SİTE ÜST MENÜSÜ) -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🍴 Lezzet Durağı</a>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="menu.html" class="active">Menümüz</a></li>
+                    <li><a href="yemek-detay.html">Günün Yemeği</a></li>
+                    <li><a href="rezervasyon.html">Masa Rezerve Et</a></li>
+                    <li><a href="subeler.html">Şubeler & Saatler</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SAYFA BAŞLIK ALANI -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Zengin Yemek Menümüz</h1>
+                <p>Nispi besin değerleri ve içindekiler için kartların altındaki detay butonuna tıklayabilirsiniz.</p>
+            </div>
+        </section>
+
+        <!-- ARAMA VE FİLTRELEME ALANI -->
+        <section class="container filter-section">
+            <div class="search-box">
+                <input type="text" placeholder="Yemek veya kategori ara..." aria-label="Yemek Ara">
+                <button type="button" class="btn btn-primary">Ara 🔍</button>
+            </div>
+
+            <div class="category-buttons">
+                <button class="filter-btn active">Tümü</button>
+                <button class="filter-btn">Çorbalar</button>
+                <button class="filter-btn">Ana Yemekler</button>
+                <button class="filter-btn">Ara Sıcaklar</button>
+                <button class="filter-btn">Tatlılar</button>
+                <button class="filter-btn">İçecekler</button>
+            </div>
+        </section>
+
+        <!-- ALT ALTA LİSTELENEN YEMEK KARTLARI -->
+        <section class="container menu-list-container">
+            
+            <!-- YEMEK LİSTE ELEMANI 1 -->
+            <article class="food-list-item">
+                <div class="food-main-info">
+                    <div class="food-img-wrapper">
+                        <span class="card-badge">Çorbalar</span>
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80" alt="Süzme Mercimek Çorbası">
+                    </div>
+                    <div class="food-text-details">
+                        <div class="title-price-row">
+                            <h2>Süzme Mercimek Çorbası</h2>
+                            <span class="price">120 ₺</span>
+                        </div>
+                        <p class="description">Geleneksel baharatlar, kıtır ekmek ve taze tereyağı sosu eşliğinde servis edilir.</p>
+                        
+                        <div class="portion-box">
+                            <label for="portion1"><strong>Porsiyon/Seçenek:</strong></label>
+                            <select id="portion1" class="form-select-sm">
+                                <option>Tek Porsiyon - 120 ₺</option>
+                                <option>1.5 Porsiyon - 170 ₺</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AÇILIR/KAPANIR İÇİNDEKİLER VE BESİN DEĞERLERİ ALANI -->
+                <details class="food-details-accordion">
+                    <summary class="details-summary-btn">
+                        <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                    </summary>
+                    <div class="food-expanded-details">
+                        <div class="details-grid">
+                            <div class="ingredients-col">
+                                <h4>🥗 İçindekiler & Malzemeler</h4>
+                                <ul class="ingredients-list">
+                                    <li>Sarı Mercimek & Et Suyu</li>
+                                    <li>Kuru Soğan, Havuç & Patates</li>
+                                    <li>Tereyağı & Kırmızı Toz Biber</li>
+                                    <li>Kıtır Ekmek (Kruton) & Limon</li>
+                                </ul>
+                                <div class="allergen-box-sm">
+                                    <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-info">Süt Ürünü</span>
+                                </div>
+                            </div>
+
+                            <div class="nutrition-col">
+                                <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                <table class="nutrition-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Besin Öğesi</th>
+                                            <th>Miktar</th>
+                                            <th>Günlük %</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Kalori</td>
+                                            <td>180 kcal</td>
+                                            <td>%9</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Protein</td>
+                                            <td>9 g</td>
+                                            <td>%18</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Karbonhidrat</td>
+                                            <td>26 g</td>
+                                            <td>%10</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Yağ</td>
+                                            <td>5 g</td>
+                                            <td>%7</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </article>
+
+            <!-- YEMEK LİSTE ELEMANI 2 -->
+            <article class="food-list-item">
+                <div class="food-main-info">
+                    <div class="food-img-wrapper">
+                        <span class="card-badge">Ana Yemekler</span>
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Izgara Kuzu Pirzola">
+                    </div>
+                    <div class="food-text-details">
+                        <div class="title-price-row">
+                            <h2>Izgara Kuzu Pirzola</h2>
+                            <span class="price">480 ₺</span>
+                        </div>
+                        <p class="description">Özel baharat tuzu ve sızma zeytinyağı ile marine edilmiş, odun kömüründe pişirilmiş kuzu pirzola.</p>
+                        
+                        <div class="portion-box">
+                            <label for="portion2"><strong>Porsiyon/Seçenek:</strong></label>
+                            <select id="portion2" class="form-select-sm">
+                                <option>Tek Porsiyon (250g) - 480 ₺</option>
+                                <option>1.5 Porsiyon (375g) - 680 ₺</option>
+                                <option>Çift Porsiyon (500g) - 890 ₺</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <details class="food-details-accordion">
+                    <summary class="details-summary-btn">
+                        <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                    </summary>
+                    <div class="food-expanded-details">
+                        <div class="details-grid">
+                            <div class="ingredients-col">
+                                <h4>🥗 İçindekiler & Malzemeler</h4>
+                                <ul class="ingredients-list">
+                                    <li>Taze Kuzu Pirzola (250g)</li>
+                                    <li>Sızma Zeytinyağı, Kekik & Biberiye</li>
+                                    <li>Közlenmiş Domates ve Biber</li>
+                                    <li>Ev Yapımı Patates Püresi</li>
+                                </ul>
+                                <div class="allergen-box-sm">
+                                    <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Püre)</span>
+                                </div>
+                            </div>
+
+                            <div class="nutrition-col">
+                                <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                <table class="nutrition-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Besin Öğesi</th>
+                                            <th>Miktar</th>
+                                            <th>Günlük %</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Kalori</td>
+                                            <td>520 kcal</td>
+                                            <td>%26</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Protein</td>
+                                            <td>42 g</td>
+                                            <td>%84</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Karbonhidrat</td>
+                                            <td>12 g</td>
+                                            <td>%4</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Yağ</td>
+                                            <td>34 g</td>
+                                            <td>%48</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </article>
+
+            <!-- YEMEK LİSTE ELEMANI 3 -->
+            <article class="food-list-item">
+                <div class="food-main-info">
+                    <div class="food-img-wrapper">
+                        <span class="card-badge">Tatlılar</span>
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Hatay Künefesi">
+                    </div>
+                    <div class="food-text-details">
+                        <div class="title-price-row">
+                            <h2>Fıstıklı Hatay Künefesi</h2>
+                            <span class="price">220 ₺</span>
+                        </div>
+                        <p class="description">Sıcak şerbetli, özel erimiş künefe peyniri ve bol Antep fıstığı kaplaması ile taze sunum.</p>
+                        
+                        <div class="portion-box">
+                            <label for="portion3"><strong>Porsiyon/Seçenek:</strong></label>
+                            <select id="portion3" class="form-select-sm">
+                                <option>Tek Porsiyon - 220 ₺</option>
+                                <option>Dondurmalı Porsiyon - 260 ₺</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <details class="food-details-accordion">
+                    <summary class="details-summary-btn">
+                        <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                    </summary>
+                    <div class="food-expanded-details">
+                        <div class="details-grid">
+                            <div class="ingredients-col">
+                                <h4>🥗 İçindekiler & Malzemeler</h4>
+                                <ul class="ingredients-list">
+                                    <li>Tel Kadayıf & Hakiki Tereyağı</li>
+                                    <li>Özel Hatay Tuzsuz Peyniri</li>
+                                    <li>Pancar Şekeri Şerbeti</li>
+                                    <li>Boz Antep Fıstığı</li>
+                                </ul>
+                                <div class="allergen-box-sm">
+                                    <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-info">Süt Ürünü</span> <span class="badge badge-warning">Kuruyemiş</span>
+                                </div>
+                            </div>
+
+                            <div class="nutrition-col">
+                                <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                <table class="nutrition-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Besin Öğesi</th>
+                                            <th>Miktar</th>
+                                            <th>Günlük %</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Kalori</td>
+                                            <td>410 kcal</td>
+                                            <td>%20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Protein</td>
+                                            <td>11 g</td>
+                                            <td>%22</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Karbonhidrat</td>
+                                            <td>52 g</td>
+                                            <td>%20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Yağ</td>
+                                            <td>18 g</td>
+                                            <td>%25</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- ORTAK FOOTER (SİTE ALTI) -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Lezzet Durağı Restoranı. Tüm Hakları Saklıdır.</p>
+            <p><small>İnternet Programlama Ders Projesi - 4. Grup (Aslı, Muhammet, Ömer, Yusuf)</small></p>
+        </div>
+    </footer>
+
+</body>
+</html>
