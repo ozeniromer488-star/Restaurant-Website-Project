@@ -1,12 +1,18 @@
 /*==========================================================================
    1. GENEL AYARLAR VE DEĞİŞKENLER (VARIABLES)
    ========================================================================== */
+    /* Yumuşak Kaydırma (Smooth Scroll) */
+html {
+    scroll-behavior: smooth;
+}
+
+
 :root {
     --primary-color: #c0392b;     /* Restoran temasına uygun canlı sıcak kırmızı */
     --primary-dark: #962d22;      /* Buton hover halleri için koyu kırmızı */
     --secondary-color: #f39c12;   /* Sıcak turuncu / vurgu rengi */
     --dark-color: #2c3e50;        /* Yazılar ve header için koyu lacivert/gri */
-   --middle-color: #f1f5f9; 
+    --middle-color: #f1f5f9;       /*Tablonun(Detay) Üzerine Gelince Oluşan Renk*/
     --light-color: #f8f9fa;       /* Arka planlar için açık gri */
     --white: #ffffff;
     --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -338,6 +344,8 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* RESMİN GÖRÜNEN KISMINI AYARLAMA: */
+    object-position: 30% 33.9%; /* Varsayılan: Tam ortalar */
     border-radius: 8px;
 }
 
@@ -401,6 +409,30 @@ body {
     border-radius: 4px;
     outline: none;
     cursor: pointer;
+}
+
+/* Kategori Bölüm Başlıkları ve Offset Ayarı */
+.category-section {
+    scroll-margin-top: 85px; /* Yapışkan header'ın altında kalmaması için dikey pay */
+    margin-bottom: 35px;
+}
+
+.category-title {
+    font-size: 1.6rem;
+    color: var(--dark-color);
+    border-left: 5px solid var(--primary-color);
+    padding-left: 12px;
+    margin-bottom: 20px;
+    background-color: var(--light-bg);
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-radius: 0 6px 6px 0;
+}
+
+/* Filtre Butonları Baglantı Stili */
+.category-buttons .filter-btn {
+    text-decoration: none;
+    display: inline-block;
 }
 
 /* ==========================================================================
@@ -530,6 +562,11 @@ body {
     border-bottom: 1px solid var(--border-color);
 }
 
+.nutrition-table th {
+    background-color: var(--dark-color);
+    color: var(--white);
+}
+
 .nutrition-table tbody tr:nth-child(even) {
     background-color: #ffffff;
     transition: background-color 0.35s ease, box-shadow 0.35s ease;
@@ -537,7 +574,6 @@ body {
 .nutrition-table tbody tr:nth-child(odd) {
     transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
-
 
 /* ==========================================================================
    5.4. YEMEK DETAYİ VE BESİN DEĞERLERİ STİLLERİ (YUSUF PALA)
