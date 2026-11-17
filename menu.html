@@ -30,103 +30,43 @@
         <section class="page-header" id="tum-menu">
             <div class="container">
                 <h1>Zengin Yemek Menümüz</h1>
-                <p>Kategorilere hızlıca ulaşmak için aşağıdaki butonları kullanabilirsiniz.</p>
+                <p>İstanbul Boğazı manzarası eşliğinde usta şeflerimizin hazırladığı seçkin tatları keşfedin.</p>
             </div>
         </section>
 
-        <!-- ARAMA VE FİLTRELEME / KATEGORİ BUTONLARI -->
+        <!-- ARAMA VE KATEGORİ FİLTRE BUTONLARI -->
         <section class="container filter-section">
             <div class="search-box">
                 <input type="text" placeholder="Yemek veya kategori ara..." aria-label="Yemek Ara">
                 <button type="button" class="btn btn-primary">Ara 🔍</button>
             </div>
 
-            <!-- KAYICI SAYFA BAĞLANTILARI (SMOOTH SCROLL) -->
+            <!-- Kategori Çapa Bağlantıları -->
             <div class="category-buttons">
                 <a href="#tum-menu" class="filter-btn active">Tümü</a>
-                <a href="#ana-yemekler" class="filter-btn">🥩 Ana Yemekler</a>
                 <a href="#corbalar" class="filter-btn">🥣 Çorbalar</a>
+                <a href="#ana-yemekler" class="filter-btn">🥩 Ana Yemekler</a>
                 <a href="#ara-sicaklar" class="filter-btn">🍤 Ara Sıcaklar</a>
-                <a href="#tatlilar" class="filter-btn">🍰Tatlılar</a>
+                <a href="#tatlilar" class="filter-btn">🍰 Tatlılar</a>
                 <a href="#icecekler" class="filter-btn">🥤 İçecekler</a>
             </div>
         </section>
 
-        <!-- KATEGORİLERE GÖRE AYRILMIŞ YEMEK LİSTELERİ -->
+        <!-- KATEGORİLERE GÖRE LİSTELENEN YEMEK KARTLARI -->
         <section class="container menu-list-container">
             
-            <!-- 1. KATEGORİ: ANA YEMEKLER -->
-            <section id="ana-yemekler" class="category-section">
-                <h2 class="category-title">🥩 Ana Yemekler</h2>
-
-                <article class="food-list-item">
-                    <div class="food-main-info">
-                        <div class="food-img-wrapper">
-                            <span class="card-badge">Ana Yemekler</span>
-                            <img src="images\izgara-kuzu-pirzola.avif" alt="Izgara Kuzu Pirzola">
-                        </div>
-                        <div class="food-text-details">
-                            <div class="title-price-row">
-                                <h2>Izgara Kuzu Pirzola</h2>
-                                <span class="price">480 ₺</span>
-                            </div>
-                            <p class="description">Özel baharat tuzu ve sızma zeytinyağı ile marine edilmiş, odun kömüründe pişirilmiş kuzu pirzola.</p>
-                            <div class="portion-box">
-                                <label for="portion2"><strong>Porsiyon:</strong></label>
-                                <select id="portion2" class="form-select-sm">
-                                    <option>Tek Porsiyon (250g) - 480 ₺</option>
-                                    <option>1.5 Porsiyon (375g) - 680 ₺</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <details class="food-details-accordion">
-                        <summary class="details-summary-btn">
-                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
-                        </summary>
-                        <div class="food-expanded-details">
-                            <div class="details-grid">
-                                <div class="ingredients-col">
-                                    <h4>🥗 İçindekiler & Malzemeler</h4>
-                                    <ul class="ingredients-list">
-                                        <li>Taze Kuzu Pirzola (250g)</li>
-                                        <li>Sızma Zeytinyağı, Kekik & Biberiye</li>
-                                        <li>Közlenmiş Domates ve Biber</li>
-                                        <li>Ev Yapımı Patates Püresi</li>
-                                    </ul>
-                                    <div class="allergen-box-sm">
-                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Püre)</span>
-                                    </div>
-                                </div>
-                                <div class="nutrition-col">
-                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
-                                    <table class="nutrition-table">
-                                        <thead>
-                                            <tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr><td>Kalori</td><td>520 kcal</td><td>%26</td></tr>
-                                            <tr><td>Protein</td><td>42 g</td><td>%84</td></tr>
-                                            <tr><td>Karbonhidrat</td><td>12 g</td><td>%4</td></tr>
-                                            <tr><td>Yağ</td><td>34 g</td><td>%48</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </details>
-                </article>
-            </section>
-            <!-- 2. KATEGORİ: ÇORBALAR -->
+            <!-- ========================================== -->
+            <!-- 1. BÖLÜM: ÇORBALAR                         -->
+            <!-- ========================================== -->
             <section id="corbalar" class="category-section">
                 <h2 class="category-title">🥣 Çorbalar</h2>
                 
+                <!-- Çorba 1: Mercimek -->
                 <article class="food-list-item">
                     <div class="food-main-info">
                         <div class="food-img-wrapper">
                             <span class="card-badge">Çorbalar</span>
-                            <img src="images\mercimek-corbasi.avif" alt="Süzme Mercimek Çorbası">
+                            <img src="images/suzme-mercimek.jpg" alt="Süzme Mercimek Çorbası">
                         </div>
                         <div class="food-text-details">
                             <div class="title-price-row">
@@ -135,15 +75,14 @@
                             </div>
                             <p class="description">Geleneksel baharatlar, kıtır ekmek ve taze tereyağı sosu eşliğinde servis edilir.</p>
                             <div class="portion-box">
-                                <label for="portion1"><strong>Porsiyon:</strong></label>
-                                <select id="portion1" class="form-select-sm">
+                                <label for="portion-corba1"><strong>Porsiyon:</strong></label>
+                                <select id="portion-corba1" class="form-select-sm">
                                     <option>Tek Porsiyon - 120 ₺</option>
                                     <option>1.5 Porsiyon - 170 ₺</option>
                                 </select>
                             </div>
                         </div>
                     </div>
-
                     <details class="food-details-accordion">
                         <summary class="details-summary-btn">
                             <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
@@ -155,8 +94,8 @@
                                     <ul class="ingredients-list">
                                         <li>Sarı Mercimek & Et Suyu</li>
                                         <li>Kuru Soğan, Havuç & Patates</li>
-                                        <li>Tereyağı & Kırmızı Toz Biber</li>
-                                        <li>Kıtır Ekmek (Kruton) & Limon</li>
+                                        <li>Hakiki Tereyağı & Kırmızı Toz Biber</li>
+                                        <li>Kıtır Kruton Ekmek & Taze Limon</li>
                                     </ul>
                                     <div class="allergen-box-sm">
                                         <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-info">Süt Ürünü</span>
@@ -165,9 +104,7 @@
                                 <div class="nutrition-col">
                                     <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
                                     <table class="nutrition-table">
-                                        <thead>
-                                            <tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr>
-                                        </thead>
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
                                         <tbody>
                                             <tr><td>Kalori</td><td>180 kcal</td><td>%9</td></tr>
                                             <tr><td>Protein</td><td>9 g</td><td>%18</td></tr>
@@ -180,34 +117,29 @@
                         </div>
                     </details>
                 </article>
-            </section>
 
-            <!-- 3. KATEGORİ: ARA SICAKLAR -->
-            <section id="ara-sicaklar" class="category-section">
-                <h2 class="category-title">🍤 Ara Sıcaklar</h2>
-
+                <!-- Çorba 2: Fesleğenli Köz Domates Çorbası -->
                 <article class="food-list-item">
                     <div class="food-main-info">
                         <div class="food-img-wrapper">
-                            <span class="card-badge">Ara Sıcaklar</span>
-                            <img src="images\citir-pacanga-boregi.webp" alt="Paçanga Böreği">
+                            <span class="card-badge">Çorbalar</span>
+                            <img src="images/domates-corbasi.jpg" alt="Fesleğenli Köz Domates Çorbası">
                         </div>
                         <div class="food-text-details">
                             <div class="title-price-row">
-                                <h2>Çıtır Paçanga Böreği</h2>
-                                <span class="price">190 ₺</span>
+                                <h2>Fesleğenli Köz Domates Çorbası</h2>
+                                <span class="price">130 ₺</span>
                             </div>
-                            <p class="description">Kayseri pastırması, kaşar peyniri ve taze biber dolgulu el açması çıtır yufka.</p>
+                            <p class="description">Fırınlanmış domateslerin taze fesleğen ve eritilmiş eski kaşar peyniriyle buluşması.</p>
                             <div class="portion-box">
-                                <label for="portion3"><strong>Porsiyon:</strong></label>
-                                <select id="portion3" class="form-select-sm">
-                                    <option>2 Adet - 190 ₺</option>
-                                    <option>4 Adet - 350 ₺</option>
+                                <label for="portion-corba2"><strong>Porsiyon:</strong></label>
+                                <select id="portion-corba2" class="form-select-sm">
+                                    <option>Tek Porsiyon - 130 ₺</option>
+                                    <option>1.5 Porsiyon - 185 ₺</option>
                                 </select>
                             </div>
                         </div>
                     </div>
-
                     <details class="food-details-accordion">
                         <summary class="details-summary-btn">
                             <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
@@ -217,7 +149,533 @@
                                 <div class="ingredients-col">
                                     <h4>🥗 İçindekiler & Malzemeler</h4>
                                     <ul class="ingredients-list">
-                                        <li>El Açması Yufka</li>
+                                        <li>Közlenmiş Çanakkale Domatesi</li>
+                                        <li>Taze Fesleğen & Zeytinyağı</li>
+                                        <li>Eski Kaşar Peyniri Rendesi</li>
+                                        <li>Krema & Tane Karabiber</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Kaşar & Krema)</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>145 kcal</td><td>%7</td></tr>
+                                            <tr><td>Protein</td><td>5 g</td><td>%10</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>18 g</td><td>%7</td></tr>
+                                            <tr><td>Yağ</td><td>6 g</td><td>%9</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Çorba 3: Kremalı Yabani Mantar Çorbası -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Çorbalar</span>
+                            <img src="images/mantar-corbasi.jpg" alt="Kremalı Yabani Mantar Çorbası">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Kremalı Yabani Mantar Çorbası</h2>
+                                <span class="price">140 ₺</span>
+                            </div>
+                            <p class="description">Özel porçini ve kestane mantarları, taze kekik ve hafif krema aromasıyla hazırlanır.</p>
+                            <div class="portion-box">
+                                <label for="portion-corba3"><strong>Porsiyon:</strong></label>
+                                <select id="portion-corba3" class="form-select-sm">
+                                    <option>Tek Porsiyon - 140 ₺</option>
+                                    <option>1.5 Porsiyon - 195 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Kestane & Porçini Mantarı</li>
+                                        <li>Taze Dağ Kekiği & Sarımsak</li>
+                                        <li>Taze Yemek Kreması & Sebze Suyu</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Krema)</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>160 kcal</td><td>%8</td></tr>
+                                            <tr><td>Protein</td><td>4 g</td><td>%8</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>14 g</td><td>%5</td></tr>
+                                            <tr><td>Yağ</td><td>9 g</td><td>%13</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Çorba 4: Antep Usulü Beyran Çorbası -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Çorbalar</span>
+                            <img src="images/beyran-corbasi.jpg" alt="Antep Beyran Çorbası">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Geleneksel Antep Beyran Çorbası</h2>
+                                <span class="price">190 ₺</span>
+                            </div>
+                            <p class="description">Lif lif kuzu eti, pirinç, yoğun sarımsak ve acılı ilikli kemik suyu ile bakır sahanda coşkulu servis.</p>
+                            <div class="portion-box">
+                                <label for="portion-corba4"><strong>Porsiyon:</strong></label>
+                                <select id="portion-corba4" class="form-select-sm">
+                                    <option>Standart Sahanda - 190 ₺</option>
+                                    <option>Bol Etli Sahanda - 250 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Didiklenmiş Kuzu Gerdan Eti</li>
+                                        <li>İlikli Kemik Suyu & Baldo Pirinç</li>
+                                        <li>Dövülmüş Sarımsak & İpek Pul Biber</li>
+                                        <li>Kuzu İç Yağı & Taze Limon</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Alerjen İçermez</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>290 kcal</td><td>%15</td></tr>
+                                            <tr><td>Protein</td><td>24 g</td><td>%48</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>15 g</td><td>%6</td></tr>
+                                            <tr><td>Yağ</td><td>16 g</td><td>%23</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Çorba 5: Naneli Yayla Çorbası -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Çorbalar</span>
+                            <img src="images/yayla-corbasi.jpg" alt="Naneli Yayla Çorbası">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Naneli Tereyağlı Yayla Çorbası</h2>
+                                <span class="price">115 ₺</span>
+                            </div>
+                            <p class="description">Doğal süzme yoğurt, pirinç ve üzerine gezdirilen kızgın naneli tereyağı ile ipeksi kıvam.</p>
+                            <div class="portion-box">
+                                <label for="portion-corba5"><strong>Porsiyon:</strong></label>
+                                <select id="portion-corba5" class="form-select-sm">
+                                    <option>Tek Porsiyon - 115 ₺</option>
+                                    <option>1.5 Porsiyon - 160 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Doğal Süzme Yoğurt & Yumurta Terbiyesi</li>
+                                        <li>Kırık Pirinç & Tavuk Suyu</li>
+                                        <li>Kuru Nane & Çiftlik Tereyağı</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Yoğurt)</span> <span class="badge badge-warning">Yumurta</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>155 kcal</td><td>%8</td></tr>
+                                            <tr><td>Protein</td><td>6 g</td><td>%12</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>19 g</td><td>%7</td></tr>
+                                            <tr><td>Yağ</td><td>6.5 g</td><td>%10</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 2. BÖLÜM: ANA YEMEKLER                     -->
+            <!-- ========================================== -->
+            <section id="ana-yemekler" class="category-section">
+                <h2 class="category-title">🥩 Ana Yemekler</h2>
+
+                <!-- Ana Yemek 1: Kuzu Pirzola -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ana Yemekler</span>
+                            <img src="images/kuzu-pirzola.jpg" alt="Izgara Kuzu Pirzola">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Izgara Kuzu Pirzola</h2>
+                                <span class="price">480 ₺</span>
+                            </div>
+                            <p class="description">Özel marinasyonlu kuzu pirzola, közlenmiş sebzeler ve tereyağlı patates püresi ile.</p>
+                            <div class="portion-box">
+                                <label for="portion-ana1"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ana1" class="form-select-sm">
+                                    <option>Tek Porsiyon (250g) - 480 ₺</option>
+                                    <option>1.5 Porsiyon (375g) - 680 ₺</option>
+                                    <option>Çift Porsiyon (500g) - 890 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Taze Kuzu Pirzola (250g)</li>
+                                        <li>Sızma Zeytinyağı, Kekik & Biberiye</li>
+                                        <li>Közlenmiş Domates ve Köy Biberi</li>
+                                        <li>Ev Yapımı Tereyağlı Patates Püresi</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Püre)</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>520 kcal</td><td>%26</td></tr>
+                                            <tr><td>Protein</td><td>42 g</td><td>%84</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>12 g</td><td>%4</td></tr>
+                                            <tr><td>Yağ</td><td>34 g</td><td>%48</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Ana Yemek 2: Izgara Boğaz Levreği -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ana Yemekler</span>
+                            <img src="images/izgara-levrek.jpg" alt="Izgara Boğaz Levreği">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Izgara Boğaz Levreği Fileto</h2>
+                                <span class="price">440 ₺</span>
+                            </div>
+                            <p class="description">Günlük taze deniz levreği, ızgara edilmiş kuşkonmaz ve zeytinyağlı limon sos ile.</p>
+                            <div class="portion-box">
+                                <label for="portion-ana2"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ana2" class="form-select-sm">
+                                    <option>Tek Fileto (300g) - 440 ₺</option>
+                                    <option>Çift Fileto (500g) - 720 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Taze Deniz Levreği Fileto</li>
+                                        <li>Kuşkonmaz & Baby Patates</li>
+                                        <li>Sızma Ayvalık Zeytinyağı & Taze Limon</li>
+                                        <li>Deniz Tuzu & Taze Çekilmiş Tane Karabiber</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Balık & Deniz Ürünü</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>360 kcal</td><td>%18</td></tr>
+                                            <tr><td>Protein</td><td>38 g</td><td>%76</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>8 g</td><td>%3</td></tr>
+                                            <tr><td>Yağ</td><td>16 g</td><td>%23</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Ana Yemek 3: Beğendili Kuzu Tandır -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ana Yemekler</span>
+                            <img src="images/kuzu-tandir.jpg" alt="Beğendili Kuzu Tandır">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Hünkar Beğendili Kuzu Tandır</h2>
+                                <span class="price">460 ₺</span>
+                            </div>
+                            <p class="description">Taş fırında ağır ağır lokum kıvamında pişmiş kuzu eti, köz patlıcan beğendi yatağında.</p>
+                            <div class="portion-box">
+                                <label for="portion-ana3"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ana3" class="form-select-sm">
+                                    <option>Tek Porsiyon - 460 ₺</option>
+                                    <option>1.5 Porsiyon - 650 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Fırınlanmış Kuzu Kol Eti</li>
+                                        <li>Közlenmiş Bostan Patlıcanı</li>
+                                        <li>Kaşar Peyniri, Un & Süt (Beğendi)</li>
+                                        <li>Kızdırılmış Kırmızı Biberli Tereyağı</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-info">Süt Ürünü</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>580 kcal</td><td>%29</td></tr>
+                                            <tr><td>Protein</td><td>44 g</td><td>%88</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>16 g</td><td>%6</td></tr>
+                                            <tr><td>Yağ</td><td>38 g</td><td>%54</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                 <!-- Ana Yemek 4: Özel Sarma Beyti Kebap -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ana Yemekler</span>
+                            <img src="images/beyti-kebap.jpg" alt="Özel Sarma Beyti Kebap">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Özel Sarma Beyti Kebap</h2>
+                                <span class="price">460 ₺</span>
+                            </div>
+                            <p class="description">İnce lavaşa sarılı zırh kıyması, fırınlanmış domates sosu, kızgın tereyağı ve süzme yoğurt eşliğinde.</p>
+                            <div class="portion-box">
+                                <label for="portion-ana4"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ana4" class="form-select-sm">
+                                    <option>Tek Porsiyon - 460 ₺</option>
+                                    <option>1.5 Porsiyon - 650 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Zırhta Çekilmiş Dana & Kuzu Kıyması</li>
+                                        <li>Taş Fırın Lavaş Ekmeği & Sarımsak</li>
+                                        <li>Özel Fesleğenli Domates Sosu</li>
+                                        <li>Kızdırılmış Tereyağı & Kese Süzme Yoğurdu</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-info">Süt Ürünü (Yoğurt & Tereyağı)</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>610 kcal</td><td>%31</td></tr>
+                                            <tr><td>Protein</td><td>41 g</td><td>%82</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>32 g</td><td>%12</td></tr>
+                                            <tr><td>Yağ</td><td>36 g</td><td>%51</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Ana Yemek 5: Kömür Izgarada Dana Antrikot -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ana Yemekler</span>
+                            <img src="images/dana-antrikot.jpg" alt="Izgara Dana Antrikot">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Kömür Ateşinde Dana Antrikot</h2>
+                                <span class="price">520 ₺</span>
+                            </div>
+                            <p class="description">28 gün dinlendirilmiş antrikot, kekikli fırın patates ve sarımsaklı taze tereyağı eşliğinde.</p>
+                            <div class="portion-box">
+                                <label for="portion-ana5"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ana5" class="form-select-sm">
+                                    <option>280g Porsiyon - 520 ₺</option>
+                                    <option>400g Büyük Porsiyon - 740 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Dry-Aged Yerli Dana Antrikot (280g)</li>
+                                        <li>Dağ Kekiği & Taze Biberiye</li>
+                                        <li>Deniz Tuzu & Otlu Tereyağı</li>
+                                        <li>Fırınlanmış Baharatlı Baby Patates</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Tereyağı)</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>560 kcal</td><td>%28</td></tr>
+                                            <tr><td>Protein</td><td>48 g</td><td>%96</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>10 g</td><td>%4</td></tr>
+                                            <tr><td>Yağ</td><td>36 g</td><td>%51</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 3. BÖLÜM: ARA SICAKLAR                     -->
+            <!-- ========================================== -->
+            <section id="ara-sicaklar" class="category-section">
+                <h2 class="category-title">🍤 Ara Sıcaklar</h2>
+
+                <!-- Ara Sıcak 1: Paçanga Böreği -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ara Sıcaklar</span>
+                            <img src="images/pacanga-boregi.jpg" alt="Paçanga Böreği">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Çıtır Paçanga Böreği</h2>
+                                <span class="price">190 ₺</span>
+                            </div>
+                            <p class="description">Kayseri pastırması, kaşar peyniri ve taze biber dolgulu el açması çıtır yufka.</p>
+                            <div class="portion-box">
+                                <label for="portion-ara1"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ara1" class="form-select-sm">
+                                    <option>2 Adet - 190 ₺</option>
+                                    <option>4 Adet - 350 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>El Açması Günlük Yufka</li>
                                         <li>Kayseri Çemenli Pastırması</li>
                                         <li>Taze Kaşar Peyniri & Kapya Biber</li>
                                     </ul>
@@ -228,9 +686,7 @@
                                 <div class="nutrition-col">
                                     <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
                                     <table class="nutrition-table">
-                                        <thead>
-                                            <tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr>
-                                        </thead>
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
                                         <tbody>
                                             <tr><td>Kalori</td><td>310 kcal</td><td>%15</td></tr>
                                             <tr><td>Protein</td><td>16 g</td><td>%32</td></tr>
@@ -243,34 +699,29 @@
                         </div>
                     </details>
                 </article>
-            </section>
 
-            <!-- 4. KATEGORİ: TATLILAR -->
-            <section id="tatlilar" class="category-section">
-                <h2 class="category-title">Tatlılar</h2>
-
+                <!-- Ara Sıcak 2: Tereyağlı Karides Güveç -->
                 <article class="food-list-item">
                     <div class="food-main-info">
                         <div class="food-img-wrapper">
-                            <span class="card-badge">Tatlılar</span>
-                            <img src="images\fistikli-hatay-kunefe.jpg" alt="Hatay Künefesi">
+                            <span class="card-badge">Ara Sıcaklar</span>
+                            <img src="images/karides-guvec.jpg" alt="Tereyağlı Karides Güveç">
                         </div>
                         <div class="food-text-details">
                             <div class="title-price-row">
-                                <h2>Fıstıklı Hatay Künefesi</h2>
-                                <span class="price">220 ₺</span>
+                                <h2>Güveçte Tereyağlı Karides</h2>
+                                <span class="price">260 ₺</span>
                             </div>
-                            <p class="description">Sıcak şerbetli, özel erimiş künefe peyniri ve bol Antep fıstığı kaplaması ile taze sunum.</p>
+                            <p class="description">Toprak güveçte cızırdayan tereyağı, sarımsak, pul biber ve taze çeri domates ile pişirilir.</p>
                             <div class="portion-box">
-                                <label for="portion4"><strong>Porsiyon:</strong></label>
-                                <select id="portion4" class="form-select-sm">
-                                    <option>Tek Porsiyon - 220 ₺</option>
-                                    <option>Dondurmalı Porsiyon - 260 ₺</option>
+                                <label for="portion-ara2"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ara2" class="form-select-sm">
+                                    <option>Standart Güveç - 260 ₺</option>
+                                    <option>Kaşarlı Güveç - 290 ₺</option>
                                 </select>
                             </div>
                         </div>
                     </div>
-
                     <details class="food-details-accordion">
                         <summary class="details-summary-btn">
                             <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
@@ -280,9 +731,243 @@
                                 <div class="ingredients-col">
                                     <h4>🥗 İçindekiler & Malzemeler</h4>
                                     <ul class="ingredients-list">
-                                        <li>Tel Kadayıf & Hakiki Tereyağı</li>
-                                        <li>Özel Hatay Tuzsuz Peyniri</li>
-                                        <li>Pancar Şekeri Şerbeti & Antep Fıstığı</li>
+                                        <li>Taze Çimçim Karides</li>
+                                        <li>Köy Tereyağı & Sızma Zeytinyağı</li>
+                                        <li>Diş Sarımsak & Çeri Domates</li>
+                                        <li>Taze Pul Biber & Kekik</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Kabuklu Deniz Ürünü</span> <span class="badge badge-info">Süt Ürünü</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>240 kcal</td><td>%12</td></tr>
+                                            <tr><td>Protein</td><td>22 g</td><td>%44</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>4 g</td><td>%1</td></tr>
+                                            <tr><td>Yağ</td><td>16 g</td><td>%23</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Ara Sıcak 3: Çıtır Kalamar Tava -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ara Sıcaklar</span>
+                            <img src="images/kalamar-tava.jpg" alt="Çıtır Kalamar Tava">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Boğaz Usulü Kalamar Tava</h2>
+                                <span class="price">270 ₺</span>
+                            </div>
+                            <p class="description">Özel sosla marine edilmiş altın sarısı çıtır halka kalamarlar, cevizli tarator sos ile.</p>
+                            <div class="portion-box">
+                                <label for="portion-ara3"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ara3" class="form-select-sm">
+                                    <option>Standart Porsiyon - 270 ₺</option>
+                                    <option>Büyük Boy - 390 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Taze Ege Kalamarı</li>
+                                        <li>Özel Çıtır Pane Harcı</li>
+                                        <li>Cevizli & Sarımsaklı Tarator Sos</li>
+                                        <li>Limon Dilimleri</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Yumuşakça/Deniz Ürünü</span> <span class="badge badge-warning">Gluten</span> <span class="badge badge-warning">Ceviz</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>295 kcal</td><td>%15</td></tr>
+                                            <tr><td>Protein</td><td>19 g</td><td>%38</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>18 g</td><td>%7</td></tr>
+                                            <tr><td>Yağ</td><td>16 g</td><td>%23</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Ara Sıcak 4: El Açması Haşlama İçli Köfte -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ara Sıcaklar</span>
+                            <img src="images/icli-kofte.jpg" alt="Geleneksel İçli Köfte">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Geleneksel Haşlama İçli Köfte</h2>
+                                <span class="price">180 ₺</span>
+                            </div>
+                            <p class="description">İncecik bulgur hamuru, bol cevizli ve baharatlı zırh kıyması dolgusu, eritilmiş tereyağı ile.</p>
+                            <div class="portion-box">
+                                <label for="portion-ara4"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ara4" class="form-select-sm">
+                                    <option>2 Adet - 180 ₺</option>
+                                    <option>3 Adet - 260 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>İnce Esmer Köftelik Bulgur</li>
+                                        <li>Zırhta Çekilmiş Dana-Kuzu Kıyması</li>
+                                        <li>İnce Kıyılmış Kuru Soğan & İri Ceviz İçi</li>
+                                        <li>Yenibahar, Karabiber & Tereyağı</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-warning">Ceviz</span> <span class="badge badge-info">Süt Ürünü</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon - 2 Adet)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>330 kcal</td><td>%17</td></tr>
+                                            <tr><td>Protein</td><td>18 g</td><td>%36</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>29 g</td><td>%11</td></tr>
+                                            <tr><td>Yağ</td><td>17 g</td><td>%24</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Ara Sıcak 5: Pastırmalı Sıcak Humus -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Ara Sıcaklar</span>
+                            <img src="images/sicak-humus.jpg" alt="Pastırmalı Sıcak Humus">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Güveçte Pastırmalı Sıcak Humus</h2>
+                                <span class="price">210 ₺</span>
+                            </div>
+                            <p class="description">Özel tahinli nohut püresi, fırında pişmiş tereyağlı çıtır pastırma dilimleri ve çam fıstığı ile.</p>
+                            <div class="portion-box">
+                                <label for="portion-ara5"><strong>Porsiyon:</strong></label>
+                                <select id="portion-ara5" class="form-select-sm">
+                                    <option>Sıcak Güveç Porsiyon - 210 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Haşlanmış Kabuksuz Koçbaşı Nohut</li>
+                                        <li>Taş Değirmen Susam Tahini & Sarımsak</li>
+                                        <li>Kayseri Çemenli Pastırması Dilimleri</li>
+                                        <li>Kızdırılmış Tereyağı & Çam Fıstığı</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Susam (Tahin)</span> <span class="badge badge-info">Süt Ürünü</span> <span class="badge badge-warning">Çam Fıstığı</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>360 kcal</td><td>%18</td></tr>
+                                            <tr><td>Protein</td><td>15 g</td><td>%30</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>24 g</td><td>%9</td></tr>
+                                            <tr><td>Yağ</td><td>22 g</td><td>%31</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 4. BÖLÜM: TATLILAR                         -->
+            <!-- ========================================== -->
+            <section id="tatlilar" class="category-section">
+                <h2 class="category-title">🍰Tatlılar</h2>
+
+                <!-- Tatlı 1: Künefe -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Tatlılar</span>
+                            <img src="images/kunefe.jpg" alt="Hatay Künefesi">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Fıstıklı Hatay Künefesi</h2>
+                                <span class="price">220 ₺</span>
+                            </div>
+                            <p class="description">Sıcak şerbetli, özel tuzsuz peynirli ve bol Antep fıstığı kaplaması ile taze fırınlanır.</p>
+                            <div class="portion-box">
+                                <label for="portion-tatli1"><strong>Porsiyon:</strong></label>
+                                <select id="portion-tatli1" class="form-select-sm">
+                                    <option>Tek Porsiyon - 220 ₺</option>
+                                    <option>Dondurmalı Porsiyon - 260 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Taze Tel Kadayıf & Tereyağı</li>
+                                        <li>Özel Hatay Tuzsuz Künefe Peyniri</li>
+                                        <li>Pancar Şekeri Şerbeti & Boz Antep Fıstığı</li>
                                     </ul>
                                     <div class="allergen-box-sm">
                                         <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-info">Süt Ürünü</span> <span class="badge badge-warning">Kuruyemiş</span>
@@ -291,9 +976,7 @@
                                 <div class="nutrition-col">
                                     <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
                                     <table class="nutrition-table">
-                                        <thead>
-                                            <tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr>
-                                        </thead>
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
                                         <tbody>
                                             <tr><td>Kalori</td><td>410 kcal</td><td>%20</td></tr>
                                             <tr><td>Protein</td><td>11 g</td><td>%22</td></tr>
@@ -306,17 +989,245 @@
                         </div>
                     </details>
                 </article>
-            </section>
 
-            <!-- 5. KATEGORİ: İÇECEKLER -->
+                <!-- Tatlı 2: Havuç Dilim Baklava -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Tatlılar</span>
+                            <img src="images/baklava.jpg" alt="Gaziantep Havuç Dilim Baklava">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Havuç Dilim Antep Baklavası</h2>
+                                <span class="price">240 ₺</span>
+                            </div>
+                            <p class="description">40 kat ince yufka, sadeyağ ve taze Antep fıstığı ile Maraş kesme dondurma eşliğinde.</p>
+                            <div class="portion-box">
+                                <label for="portion-tatli2"><strong>Porsiyon:</strong></label>
+                                <select id="portion-tatli2" class="form-select-sm">
+                                    <option>1 Dilim (Dondurmalı) - 240 ₺</option>
+                                    <option>2 Dilim - 420 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>El Açması İnce Baklava Yufkası</li>
+                                        <li>Urfa Sadeyağı (Saf Tereyağı)</li>
+                                        <li>Birinci Kalite Boz Antep Fıstığı</li>
+                                        <li>Maraş Dövme Dondurması</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-info">Süt Ürünü</span> <span class="badge badge-warning">Antep Fıstığı</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Dilim)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>440 kcal</td><td>%22</td></tr>
+                                            <tr><td>Protein</td><td>8 g</td><td>%16</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>58 g</td><td>%22</td></tr>
+                                            <tr><td>Yağ</td><td>20 g</td><td>%28</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Tatlı 3: Fırın Sütlaç -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Tatlılar</span>
+                            <img src="images/firin-sutlac.jpg" alt="Geleneksel Fırın Sütlaç">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Toprak Güveçte Fırın Sütlaç</h2>
+                                <span class="price">150 ₺</span>
+                            </div>
+                            <p class="description">Köy sütü ve taze vanilya ile odun fırınında üzeri karamelize edilene dek nar gibi kızartılır.</p>
+                            <div class="portion-box">
+                                <label for="portion-tatli3"><strong>Porsiyon:</strong></label>
+                                <select id="portion-tatli3" class="form-select-sm">
+                                    <option>Toprak Güveç - 150 ₺</option>
+                                    <option>Fındıklı Güveç - 170 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Günlük Yağlı Çiftlik Sütü</li>
+                                        <li>Kırık Pirinç & Doğal Pancar Şekeri</li>
+                                        <li>Kavrulmuş Giresun Fındığı Rendesi</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Laktoz)</span> <span class="badge badge-warning">Fındık</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Güveç)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>260 kcal</td><td>%13</td></tr>
+                                            <tr><td>Protein</td><td>7 g</td><td>%14</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>44 g</td><td>%17</td></tr>
+                                            <tr><td>Yağ</td><td>6 g</td><td>%9</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                  <!-- Tatlı 4: San Sebastian Cheesecake -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Tatlılar</span>
+                            <img src="images/san-sebastian.jpg" alt="San Sebastian Cheesecake">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Yanık Bask San Sebastian</h2>
+                                <span class="price">210 ₺</span>
+                            </div>
+                            <p class="description">İçi akışkan ve kremsi dokulu İspanyol klasiği, sıcak Belçika çikolatası sosu eşliğinde servis edilir.</p>
+                            <div class="portion-box">
+                                <label for="portion-tatli4"><strong>Porsiyon:</strong></label>
+                                <select id="portion-tatli4" class="form-select-sm">
+                                    <option>1 Dilim (Sade) - 210 ₺</option>
+                                    <option>1 Dilim (Belçika Çikolatalı) - 240 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Taze Krem Peynir & Doğal Krema</li>
+                                        <li>Köy Yumurtası & Doğal Şeker</li>
+                                        <li>Madagaskar Vanilya Çubuğu</li>
+                                        <li>Eritilmiş Sıcak Belçika Çikolatası</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Laktoz)</span> <span class="badge badge-warning">Yumurta</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Dilim)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>390 kcal</td><td>%20</td></tr>
+                                            <tr><td>Protein</td><td>8 g</td><td>%16</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>28 g</td><td>%11</td></tr>
+                                            <tr><td>Yağ</td><td>27 g</td><td>%39</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- Tatlı 5: İtalyan Usulü Tiramisü -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">Tatlılar</span>
+                            <img src="images/tiramisu.jpg" alt="İtalyan Usulü Tiramisü">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Geleneksel İtalyan Tiramisü</h2>
+                                <span class="price">195 ₺</span>
+                            </div>
+                            <p class="description">Taze espresso ile ıslatılmış savoiardi kedidili bisküvileri, mascarpone kreması ve yoğun kakao tozu.</p>
+                            <div class="portion-box">
+                                <label for="portion-tatli5"><strong>Porsiyon:</strong></label>
+                                <select id="portion-tatli5" class="form-select-sm">
+                                    <option>Tek Porsiyon - 195 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>İtalyan Mascarpone Peyniri</li>
+                                        <li>Savoiardi (Kedidili) Bisküvi</li>
+                                        <li>Taze Çekim İtalyan Espresso Kahvesi</li>
+                                        <li>Saf Ham Kakao Tozu & Yumurta Sarısı</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Gluten</span> <span class="badge badge-info">Süt Ürünü</span> <span class="badge badge-warning">Yumurta</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Porsiyon)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>320 kcal</td><td>%16</td></tr>
+                                            <tr><td>Protein</td><td>6.5 g</td><td>%13</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>36 g</td><td>%14</td></tr>
+                                            <tr><td>Yağ</td><td>17 g</td><td>%24</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+            <!-- ========================================== -->
+            <!-- 5. BÖLÜM: İÇECEKLER                        -->
+            <!-- ========================================== -->
             <section id="icecekler" class="category-section">
                 <h2 class="category-title">🥤 İçecekler</h2>
 
+                <!-- İçecek 1: Yayık Ayranı -->
                 <article class="food-list-item">
                     <div class="food-main-info">
                         <div class="food-img-wrapper">
                             <span class="card-badge">İçecekler</span>
-                            <img src="images\yayik-ayrani.jpg" alt="Yayık Ayranı">
+                            <img src="images/yayik-ayran.jpg" alt="Yayık Ayranı">
                         </div>
                         <div class="food-text-details">
                             <div class="title-price-row">
@@ -325,15 +1236,14 @@
                             </div>
                             <p class="description">Bol köpüklü, tamamen doğal yoğurttan günlük olarak hazırlanan serinletici ayran.</p>
                             <div class="portion-box">
-                                <label for="portion5"><strong>Porsiyon:</strong></label>
-                                <select id="portion5" class="form-select-sm">
+                                <label for="portion-icecek1"><strong>Porsiyon:</strong></label>
+                                <select id="portion-icecek1" class="form-select-sm">
                                     <option>Büyük Bardak (330ml) - 60 ₺</option>
-                                    <option>Maşrapa - 75 ₺</option>
+                                    <option>Bakır Maşrapa - 75 ₺</option>
                                 </select>
                             </div>
                         </div>
                     </div>
-
                     <details class="food-details-accordion">
                         <summary class="details-summary-btn">
                             <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
@@ -344,7 +1254,7 @@
                                     <h4>🥗 İçindekiler & Malzemeler</h4>
                                     <ul class="ingredients-list">
                                         <li>Doğal Yağlı Yoğurt</li>
-                                        <li>İçme Suyu & Kaya Tuzu</li>
+                                        <li>İçme Suyu & Çankırı Kaya Tuzu</li>
                                     </ul>
                                     <div class="allergen-box-sm">
                                         <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Süt Ürünü (Laktoz)</span>
@@ -353,14 +1263,237 @@
                                 <div class="nutrition-col">
                                     <h4>📊 Besin Değerleri (1 Bardak)</h4>
                                     <table class="nutrition-table">
-                                        <thead>
-                                            <tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr>
-                                        </thead>
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
                                         <tbody>
                                             <tr><td>Kalori</td><td>95 kcal</td><td>%5</td></tr>
                                             <tr><td>Protein</td><td>5 g</td><td>%10</td></tr>
                                             <tr><td>Karbonhidrat</td><td>6 g</td><td>%2</td></tr>
                                             <tr><td>Yağ</td><td>5 g</td><td>%7</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- İçecek 2: Osmanlı Şerbeti -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">İçecekler</span>
+                            <img src="images/osmanli-serbeti.jpg" alt="Geleneksel Osmanlı Şerbeti">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Geleneksel Nar & Kızılcık Şerbeti</h2>
+                                <span class="price">75 ₺</span>
+                            </div>
+                            <p class="description">Taze kızılcık, nar suyu, çubuk tarçın, karanfil ve taze nane yapraklarıyla demlenir.</p>
+                            <div class="portion-box">
+                                <label for="portion-icecek2"><strong>Porsiyon:</strong></label>
+                                <select id="portion-icecek2" class="form-select-sm">
+                                    <option>Kadeh Bardak - 75 ₺</option>
+                                    <option>Sürahi (1 Litre) - 220 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Taze Sıkma Nar Suyu & Kızılcık</li>
+                                        <li>Seylan Çubuk Tarçını & Karanfil</li>
+                                        <li>Doğal Bal & Taze Nane Yaprakları</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Alerjen İçermez</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Kadeh)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>110 kcal</td><td>%5</td></tr>
+                                            <tr><td>Protein</td><td>1 g</td><td>%2</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>26 g</td><td>%10</td></tr>
+                                            <tr><td>Yağ</td><td>0 g</td><td>%0</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- İçecek 3: Taze Meyve Suyu -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">İçecekler</span>
+                            <img src="images/taze-meyve-suyu.jpg" alt="Taze Sıkma Portakal Suyu">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Taze Sıkma Portakal & Havuç Suyu</h2>
+                                <span class="price">85 ₺</span>
+                            </div>
+                            <p class="description">Sipariş anında taze portakal ve havuçlardan sıkılan, C vitamini deposu doğal içecek.</p>
+                            <div class="portion-box">
+                                <label for="portion-icecek3"><strong>Porsiyon:</strong></label>
+                                <select id="portion-icecek3" class="form-select-sm">
+                                    <option>Büyük Bardak (350ml) - 85 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>%100 Taze Sıkılmış Finike Portakalı</li>
+                                        <li>Taze Beypazarı Havucu</li>
+                                        <li>İlave şeker, su ve koruyucu içermez</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Alerjen İçermez</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Bardak)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>125 kcal</td><td>%6</td></tr>
+                                            <tr><td>Protein</td><td>2 g</td><td>%4</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>28 g</td><td>%11</td></tr>
+                                            <tr><td>Yağ</td><td>0.5 g</td><td>%1</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- İçecek 4: Közde Türk Kahvesi -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">İçecekler</span>
+                            <img src="images/turk-kahvesi.jpg" alt="Közde Türk Kahvesi">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Közde Geleneksel Türk Kahvesi</h2>
+                                <span class="price">70 ₺</span>
+                            </div>
+                            <p class="description">Bakır cezvede ağır ağır pişen bol köpüklü taze çekim kahve, çifte kavrulmuş lokum ve su ile.</p>
+                            <div class="portion-box">
+                                <label for="portion-icecek4"><strong>Porsiyon:</strong></label>
+                                <select id="portion-icecek4" class="form-select-sm">
+                                    <option>Sade - 70 ₺</option>
+                                    <option>Orta Şekerli - 70 ₺</option>
+                                    <option>Şekerli - 70 ₺</option>
+                                    <option>Damla Sakızlı - 80 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Taze Kavrulmuş ve Çekilmiş Arabica Kahvesi</li>
+                                        <li>Doğal Kaynak Suyu</li>
+                                        <li>Yanında Çifte Kavrulmuş Fıstıklı Lokum</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-warning">Antep Fıstığı (Lokumda)</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Fincan - Sade)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>12 kcal</td><td>%1</td></tr>
+                                            <tr><td>Protein</td><td>0.5 g</td><td>%1</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>1 g</td><td>%0</td></tr>
+                                            <tr><td>Yağ</td><td>0.2 g</td><td>%0</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <!-- İçecek 5: Demleme Rize Çayı -->
+                <article class="food-list-item">
+                    <div class="food-main-info">
+                        <div class="food-img-wrapper">
+                            <span class="card-badge">İçecekler</span>
+                            <img src="images/rize-cayi.jpg" alt="Demleme Rize Çayı">
+                        </div>
+                        <div class="food-text-details">
+                            <div class="title-price-row">
+                                <h2>Bakır Semaverde Demleme Rize Çayı</h2>
+                                <span class="price">30 ₺</span>
+                            </div>
+                            <p class="description">Doğu Karadeniz ilk hasat yapraklarından bakır semaverde demlenmiş tavşan kanı çay.</p>
+                            <div class="portion-box">
+                                <label for="portion-icecek5"><strong>Porsiyon:</strong></label>
+                                <select id="portion-icecek5" class="form-select-sm">
+                                    <option>İnce Belli Bardak - 30 ₺</option>
+                                    <option>Fincan Çay - 40 ₺</option>
+                                    <option>Masa Tipi Küçük Semaver - 180 ₺</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="food-details-accordion">
+                        <summary class="details-summary-btn">
+                            <span>🔍 İçindekiler & Besin Değerlerini Göster</span>
+                        </summary>
+                        <div class="food-expanded-details">
+                            <div class="details-grid">
+                                <div class="ingredients-col">
+                                    <h4>🥗 İçindekiler & Malzemeler</h4>
+                                    <ul class="ingredients-list">
+                                        <li>Rize Çamlıhemşin Mayıs Hasadı Siyah Çay</li>
+                                        <li>Yumuşak Doğal Kaynak Suyu</li>
+                                    </ul>
+                                    <div class="allergen-box-sm">
+                                        <strong>⚠️ Alerjen:</strong> <span class="badge badge-info">Alerjen İçermez</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-col">
+                                    <h4>📊 Besin Değerleri (1 Bardak - Şekersiz)</h4>
+                                    <table class="nutrition-table">
+                                        <thead><tr><th>Besin Öğesi</th><th>Miktar</th><th>Günlük %</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Kalori</td><td>2 kcal</td><td>%0</td></tr>
+                                            <tr><td>Protein</td><td>0 g</td><td>%0</td></tr>
+                                            <tr><td>Karbonhidrat</td><td>0.4 g</td><td>%0</td></tr>
+                                            <tr><td>Yağ</td><td>0 g</td><td>%0</td></tr>
                                         </tbody>
                                     </table>
                                 </div>
