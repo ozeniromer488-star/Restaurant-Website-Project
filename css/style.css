@@ -89,7 +89,12 @@ body {
     background-color: var(--primary-color);
     color: var(--white);
 }
-
+.navbar a#tipbox-link:hover,
+.navbar a#tipbox-link.active {
+    background-color: #eec94e; /* Altın sarısı */
+    color: var(--dark-color);  /* Altın zemin üzerinde net okunan koyu yazı */
+    text-decoration: none;
+}
 /* ==========================================================================
    3. HERO (ANA BANNER) BÖLÜMÜ (İSTANBUL & TERAS RESTORAN KONSEPTİ)
    ========================================================================== */
@@ -144,6 +149,7 @@ body {
 
 .btn-primary:hover {
     background-color: var(--primary-dark);
+    color: var(--white);
     transform: translateY(-2px);
 }
 
@@ -955,7 +961,209 @@ a:hover {
     color: var(--white);
     text-decoration: none;
 }
+/* ==========================================================================
+   8. ALT SAYFA BAŞLIĞI VE BAHŞİŞ KUTUSU (TIPBOX) SAYFASI STİLLERİ
+   ========================================================================== */
 
+.page-header {
+    background: linear-gradient(135deg, var(--dark-color), #1a252f);
+    color: var(--white);
+    text-align: center;
+    padding: 45px 20px;
+    margin-bottom: 35px;
+}
+
+.page-header h1 {
+    color: var(--white);
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    margin-bottom: 0;
+}
+
+.tipbox-wrapper {
+    padding-bottom: 60px;
+}
+
+.tipbox-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.tipbox-card,
+.tipbox-summary-card,
+.tipbox-wall-card {
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--box-shadow);
+}
+
+.tipbox-card h2 {
+    color: var(--dark-color);
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+}
+
+.tipbox-subtitle {
+    text-align: left;
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+}
+
+.tip-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.tip-form-group {
+    margin-bottom: 18px;
+}
+
+.tip-form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.tip-control {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    color: #333;
+    outline: none;
+    transition: var(--transition);
+}
+
+.tip-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}
+
+.tip-presets {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.tip-preset-btn {
+    padding: 12px 8px;
+    background-color: var(--light-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--dark-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tip-preset-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.tip-preset-btn.active {
+    background-color: #eec94e;
+    border-color: #f6c524;
+    color: var(--white);
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--light-bg);
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.payment-option input[type="radio"] {
+    accent-color: var(--primary-color);
+}
+
+.tip-submit-btn {
+    width: 100%;
+    border: none;
+    font-size: 1.05rem;
+    padding: 14px;
+    margin-top: 6px;
+}
+
+.tip-success-box {
+    margin-top: 20px;
+    padding: 18px;
+    background-color: #ecfdf5;
+    border-left: 4px solid #10b981;
+    border-radius: 8px;
+}
+
+.tip-success-box h3 {
+    color: #065f46;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.tip-success-box p {
+    text-align: left;
+    color: #047857;
+    font-size: 0.92rem;
+    margin-bottom: 0;
+}
+
+/* Sağ Kolon Kartları */
+.tipbox-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.tipbox-summary-card h3,
+.tipbox-wall-card h3 {
+    color: var(--dark-color);
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.summary-list {
+    list-style: none;
+    padding: 0;
+}
+
+.summary-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border-color);
+    font-size: 0.95rem;
+    
 /* Mobil uyumluluk */
 @media (max-width: 600px) {
     .table-container table:not(.nutrition-table),
@@ -993,5 +1201,44 @@ a:hover {
     .branch-details h3 {
         font-size: 20px;
     }
+    
 }
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 15px;
+    }
 
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .navbar a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
+}
+/*TipBox Mobil Uyumluluk*/
+@media (max-width: 480px) {
+    .page-header {
+        padding: 32px 15px;
+    }
+
+    .page-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .tipbox-card,
+    .tipbox-summary-card,
+    .tipbox-wall-card {
+        padding: 18px;
+    }
+
+    .tip-presets {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+}
