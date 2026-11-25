@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Durağı | Dijital Bahşiş Kutusu (TipBox)</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🍴 Lezzet Durağı</a>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="menu.html">Menümüz</a></li>
+                    <li><a href="yemek-detay.html">Günün Yemeği</a></li>
+                    <li><a href="rezervasyon.html">Masa Rezerve Et</a></li>
+                    <li><a href="subeler.html">Şubeler & Saatler</a></li>
+                    <li><a href="tipbox.html" id="tipbox-link" class="active">TipBox</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Dijital Bahşiş Kutusu (TipBox)</h1>
+                <p>Lezzetlerimizden ve servisimizden memnun kaldıysanız ekibimize teşekkürünüzü iletebilirsiniz.</p>
+            </div>
+        </section>
+
+        <section class="container tipbox-wrapper">
+            <div class="tipbox-grid">
+
+                <!-- SOL KOLON: BAHŞİŞ FORMU -->
+                <div class="tipbox-card">
+                    <h2>Ekibimize Katkıda Bulunun</h2>
+                    <p class="tipbox-subtitle">Bıraktığınız bahşişlerin %100'ü doğrudan seçtiğiniz ekip arkadaşlarımıza aktarılır.</p>
+
+                    <form id="tipboxForm" class="tipbox-form">
+                        <div class="tip-row-2">
+                            <div class="tip-form-group">
+                                <label for="tipBranch">Şube Seçimi</label>
+                                <select id="tipBranch" class="tip-control">
+                                    <option value="Bebek Şubesi">Bebek Şubesi (Boğaz)</option>
+                                    <option value="Nişantaşı Şubesi">Nişantaşı Şubesi</option>
+                                    <option value="Etiler Şubesi">Etiler Şubesi</option>
+                                </select>
+                            </div>
+
+                            <div class="tip-form-group">
+                                <label for="tipDepartment">Kime İletilsin?</label>
+                                <select id="tipDepartment" class="tip-control">
+                                    <option value="Tüm Ekip (Ortak Havuz)">Tüm Ekip (Ortak Havuz)</option>
+                                    <option value="Mutfak Ekibi (Şefler)">👨‍🍳 Mutfak Ekibi (Şefler)</option>
+                                    <option value="Servis & Garson Ekibi">🍽️ Servis & Garson Ekibi</option>
+                                    <option value="Vale & Karşılama">🔑 Vale & Karşılama</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tip-form-group">
+                            <label>Bahşiş Tutarı Seçin</label>
+                            <div class="tip-presets">
+                                <button type="button" class="tip-preset-btn" data-amount="50">50 ₺</button>
+                                <button type="button" class="tip-preset-btn active" data-amount="100">100 ₺</button>
+                                <button type="button" class="tip-preset-btn" data-amount="200">200 ₺</button>
+                                <button type="button" class="tip-preset-btn" data-amount="350">350 ₺</button>
+                                <button type="button" class="tip-preset-btn" data-amount="500">500 ₺</button>
+                            </div>
+                        </div>
+
+                        <div class="tip-form-group">
+                            <label for="customTipAmount">Veya Özel Tutar Girin (₺)</label>
+                            <input type="number" id="customTipAmount" class="tip-control" min="10" max="50000" value="100" placeholder="Örn: 150">
+                        </div>
+
+                        <div class="tip-form-group">
+                            <label for="guestName">Adınız Soyadınız (İsteğe Bağlı)</label>
+                            <input type="text" id="guestName" class="tip-control" placeholder="Boş bırakırsanız 'Anonim Misafir' olarak görünür">
+                        </div>
+
+                        <div class="tip-form-group">
+                            <label for="guestNote">Ekibe Teşekkür Notunuz</label>
+                            <textarea id="guestNote" class="tip-control" rows="3" placeholder="Örn: Izgara kuzu pirzola ve Boğaz manzarası harikaydı, ilginiz için teşekkürler..."></textarea>
+                        </div>
+
+                        <div class="tip-form-group">
+                            <label>Ödeme Yöntemi</label>
+                            <div class="payment-methods">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="Kredi / Banka Kartı" checked>
+                                    <span>💳 Kart</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod" value="Dijital Cüzdan">
+                                    <span>⚡ Dijital Cüzdan</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submitTipBtn" class="btn btn-primary tip-submit-btn">
+                            Bahşişi Gönder (100 ₺)
+                        </button>
+                    </form>
+
+                    <div id="tipSuccessAlert" class="tip-success-box" hidden>
+                        <h3>🎉 Teşekkür Ederiz!</h3>
+                        <p id="tipSuccessMessage"></p>
+                    </div>
+                </div>
+
+                <!-- SAĞ KOLON: CANLI ÖZET VE TEŞEKKÜR PANOSU -->
+                <aside class="tipbox-sidebar">
+                    <div class="tipbox-summary-card">
+                        <h3>📋 Bahşiş Özeti</h3>
+                        <ul class="summary-list">
+                            <li>
+                                <span>Şube:</span>
+                                <strong id="summaryBranch">Bebek Şubesi</strong>
+                            </li>
+                            <li>
+                                <span>Alıcı Ekip:</span>
+                                <strong id="summaryDepartment">Tüm Ekip (Ortak Havuz)</strong>
+                            </li>
+                            <li>
+                                <span>Gönderen:</span>
+                                <strong id="summaryGuest">Anonim Misafir</strong>
+                            </li>
+                            <li class="summary-total">
+                                <span>Toplam Tutar:</span>
+                                <strong id="summaryAmount">100 ₺</strong>
+                            </li>
+                        </ul>
+                        <div class="tip-security-note">
+                            🔒 Güvenli işlem · Hizmet bedeli kesintisi yapılmaz.
+                        </div>
+                    </div>
+
+                    <div class="tipbox-wall-card">
+                        <h3>💬 Son Misafir Teşekkürleri</h3>
+                        <div id="gratitudeList" class="gratitude-list">
+                            <article class="gratitude-item">
+                                <div class="gratitude-header">
+                                    <strong>Ömer Ö.</strong>
+                                    <span class="badge badge-warning">200 ₺ · Bebek</span>
+                                </div>
+                                <p>"Kuzu pirzola tam kıvamındaydı, güler yüzlü servis ekibine çok teşekkür ederiz."</p>
+                            </article>
+
+                            <article class="gratitude-item">
+                                <div class="gratitude-header">
+                                    <strong>Aslı K.</strong>
+                                    <span class="badge badge-info">150 ₺ · Nişantaşı</span>
+                                </div>
+                                <p>"Hünkar beğendi ve fıstıklı künefe için mutfak ekibinin ellerine sağlık."</p>
+                            </article>
+                            
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Lezzet Durağı Restoranı. Tüm Hakları Saklıdır.</p>
+            <p><small>İnternet Programlama Ders Projesi - 4. Grup (Aslı, Muhammet, Ömer, Yusuf)</small></p>
+        </div>
+    </footer>
+
+    <script>
+        const presetButtons = document.querySelectorAll('.tip-preset-btn');
+        const customInput = document.getElementById('customTipAmount');
+        const branchSelect = document.getElementById('tipBranch');
+        const deptSelect = document.getElementById('tipDepartment');
+        const guestInput = document.getElementById('guestName');
+        const noteInput = document.getElementById('guestNote');
+        const submitBtn = document.getElementById('submitTipBtn');
+
+        const summaryBranch = document.getElementById('summaryBranch');
+        const summaryDepartment = document.getElementById('summaryDepartment');
+        const summaryGuest = document.getElementById('summaryGuest');
+        const summaryAmount = document.getElementById('summaryAmount');
+
+        const tipForm = document.getElementById('tipboxForm');
+        const successBox = document.getElementById('tipSuccessAlert');
+        const successMsg = document.getElementById('tipSuccessMessage');
+        const gratitudeList = document.getElementById('gratitudeList');
+
+        function updateSummary() {
+            const amount = parseInt(customInput.value, 10) || 0;
+            const guest = guestInput.value.trim() || 'Anonim Misafir';
+
+            summaryBranch.textContent = branchSelect.value;
+            summaryDepartment.textContent = deptSelect.value;
+            summaryGuest.textContent = guest;
+            summaryAmount.textContent = amount + ' ₺';
+            submitBtn.textContent = `Bahşişi Gönder (${amount} ₺)`;
+        }
+
+        presetButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                presetButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                customInput.value = btn.dataset.amount;
+                updateSummary();
+            });
+        });
+
+        customInput.addEventListener('input', () => {
+            presetButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.amount === customInput.value);
+            });
+            updateSummary();
+        });
+
+        branchSelect.addEventListener('change', updateSummary);
+        deptSelect.addEventListener('change', updateSummary);
+        guestInput.addEventListener('input', updateSummary);
+
+        tipForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amount = parseInt(customInput.value, 10);
+
+            if (!amount || amount < 10) {
+                alert('Lütfen en az 10 ₺ bahşiş tutarı giriniz.');
+                return;
+            }
+
+            const guest = guestInput.value.trim() || 'Anonim Misafir';
+            const branchShort = branchSelect.value.replace(' Şubesi', '');
+            const note = noteInput.value.trim();
+
+            successMsg.textContent = `Sayın ${guest}, ${branchSelect.value} — ${deptSelect.value} için gönderdiğiniz ${amount} ₺ tutarındaki bahşişiniz başarıyla iletildi.`;
+            successBox.hidden = false;
+
+            if (note) {
+                const newItem = document.createElement('article');
+                newItem.className = 'gratitude-item';
+                newItem.innerHTML = `
+                    <div class="gratitude-header">
+                        <strong>${guest}</strong>
+                        <span class="badge badge-warning">${amount} ₺ · ${branchShort}</span>
+                    </div>
+                    <p>"${note}"</p>
+                `;
+                gratitudeList.prepend(newItem);
+            }
+
+            noteInput.value = '';
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
+
+</body>
+</html>
