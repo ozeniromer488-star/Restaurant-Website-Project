@@ -162,7 +162,9 @@ body {
     transition: var(--transition);
     cursor: pointer;
 }
-
+.btn:hover {
+    text-decoration: none;
+}
 .btn-primary {
     background-color: var(--primary-color);
     color: var(--white);
