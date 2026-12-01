@@ -1242,3 +1242,132 @@ a:hover {
     }
 }
 }
+/* ==========================================================================
+   9. REZERVASYON SAYFASI STİLLERİ
+   Renkler ve ölçüler yukarıdaki :root değişkenlerinden alınmıştır.
+   ========================================================================== */
+
+.rezervasyon-wrapper {
+    padding-bottom: 60px;
+}
+
+/* Formu ve özeti içine alan beyaz kart (TipBox kartlarıyla aynı görünüm) */
+.rezervasyon-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: var(--box-shadow);
+}
+
+.rezervasyon-card h2 {
+    color: var(--dark-color);
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+}
+
+.rez-altyazi {
+    text-align: left;
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+}
+
+/* İki alanı yan yana dizer */
+.rez-satir {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.rez-grup {
+    margin-bottom: 18px;
+}
+
+.rez-grup label {
+    display: block;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* Input, select ve textarea için ortak kutu görünümü */
+.rez-kutu {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    color: #333;
+    outline: none;
+    transition: var(--transition);
+}
+
+.rez-kutu:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}
+
+/* Hata uyarısı (kırmızı küçük yazı) */
+.rez-hata {
+    display: block;
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+.rez-buton {
+    width: 100%;
+    border: none;
+    font-size: 1.05rem;
+    padding: 14px;
+    margin-top: 6px;
+}
+
+/* "Rezervasyonunuz Onaylandı" yeşil kutusu */
+.rez-onay-kutu {
+    margin-bottom: 24px;
+    padding: 18px;
+    background-color: #ecfdf5;
+    border-left: 4px solid #10b981;
+    border-radius: 8px;
+}
+
+.rez-onay-kutu h3 {
+    color: #065f46;
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.rez-onay-kutu p {
+    text-align: left;
+    color: #047857;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* Özet listesi (summary-list sınıfının rezervasyondaki ayarları) */
+.rezervasyon-card .summary-list {
+    margin: 10px 0 0;
+}
+
+.rezervasyon-card .summary-list strong {
+    text-align: right;
+    margin-left: 15px;
+}
+
+/* Mobil uyumluluk: küçük ekranda alanlar alt alta */
+@media (max-width: 600px) {
+    .rez-satir {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .rezervasyon-card {
+        padding: 20px;
+    }
+}
