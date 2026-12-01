@@ -76,23 +76,44 @@ body {
 }
 
 .navbar a {
+    position: relative;
+    display: inline-block;
     color: var(--white);
     text-decoration: none;
     font-weight: 500;
-    padding: 5px 10px;
+    padding: 6px 10px;
     border-radius: 4px;
     transition: var(--transition);
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 3px;
+    height: 2px;
+    background-color: currentColor; /* Yazı rengiyle (beyaz veya koyu lacivert) otomatik eşleşir */
+    transform: scaleX(0);
+    transform-origin: left center;  /* Çizginin soldan sağa uzamasını sağlar */
+    transition: transform 0.3s ease;
 }
 
 .navbar a:hover,
 .navbar a.active {
     background-color: var(--primary-color);
     color: var(--white);
+    text-decoration: none; /* Genel a:hover alt çizgisini kapatır */
 }
+
+.navbar a:hover::after {
+    transform: scaleX(1);
+}
+
 .navbar a#tipbox-link:hover,
 .navbar a#tipbox-link.active {
-    background-color: #eec94e; /* Altın sarısı */
-    color: var(--dark-color);  /* Altın zemin üzerinde net okunan koyu yazı */
+    background-color: #eec94e;
+    color: var(--dark-color);
     text-decoration: none;
 }
 /* ==========================================================================
@@ -117,6 +138,7 @@ body {
 }
 
 .hero-content h1 {
+    color : white;
     font-size: 2.8rem;
     font-weight: 700;
     margin-bottom: 20px;
