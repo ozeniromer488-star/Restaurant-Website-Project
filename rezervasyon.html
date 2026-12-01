@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Durağı | Masa Rezervasyonu</title>
+    <!-- Ortak CSS Dosyamız -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ORTAK HEADER -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🍴 Lezzet Durağı</a>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="menu.html">Menümüz</a></li>
+                    <li><a href="yemek-detay.html">Günün Yemeği</a></li>
+                    <li><a href="rezervasyon.html" class="active">Masa Rezerve Et</a></li>
+                    <li><a href="subeler.html">Şubeler & Saatler</a></li>
+                    <li><a href="tipbox.html" id="tipbox-link">TipBox</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SAYFA BAŞLIK ALANI -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Masa Rezervasyonu</h1>
+                <p>Boğaz manzaralı sofralarımızda yerinizi şimdiden ayırtın.</p>
+            </div>
+        </section>
+
+        <section class="container rezervasyon-wrapper">
+            <div class="rezervasyon-card">
+
+                <!-- REZERVASYON FORMU -->
+                <div id="formAlani">
+                    <h2>Rezervasyon Bilgileriniz</h2>
+                    <p class="rez-altyazi">Lütfen bilgileri doldurun. * işaretli alanlar zorunludur.</p>
+
+                    <!-- novalidate: tarayıcının kendi uyarıları yerine bizim yazdığımız uyarılar çıksın diye -->
+                    <form id="rezervasyonFormu" novalidate>
+
+                        <div class="rez-grup">
+                            <label for="adSoyad">Ad Soyad *</label>
+                            <input type="text" id="adSoyad" class="rez-kutu" placeholder="Örn: Aslı Karayiğit">
+                            <span class="rez-hata"></span>
+                        </div>
+
+                        <div class="rez-satir">
+                            <div class="rez-grup">
+                                <label for="telefon">Telefon Numarası *</label>
+                                <input type="tel" id="telefon" class="rez-kutu" placeholder="Örn: 0555 123 45 67">
+                                <span class="rez-hata"></span>
+                            </div>
+
+                            <div class="rez-grup">
+                                <label for="eposta">E-posta Adresi *</label>
+                                <input type="email" id="eposta" class="rez-kutu" placeholder="Örn: asli@mail.com">
+                                <span class="rez-hata"></span>
+                            </div>
+                        </div>
+
+                        <div class="rez-satir">
+                            <div class="rez-grup">
+                                <label for="sube">Şube *</label>
+                                <select id="sube" class="rez-kutu">
+                                    <option value="">Şube seçiniz</option>
+                                    <option value="Bebek Şubesi">Bebek Şubesi (Boğaz)</option>
+                                    <option value="Nişantaşı Şubesi">Nişantaşı Şubesi</option>
+                                    <option value="Etiler Şubesi">Etiler Şubesi</option>
+                                </select>
+                                <span class="rez-hata"></span>
+                            </div>
+
+                            <div class="rez-grup">
+                                <label for="kisi">Kişi Sayısı *</label>
+                                <select id="kisi" class="rez-kutu">
+                                    <option value="">Kişi sayısı seçiniz</option>
+                                    <option value="1">1 kişi</option>
+                                    <option value="2">2 kişi</option>
+                                    <option value="3">3 kişi</option>
+                                    <option value="4">4 kişi</option>
+                                    <option value="5">5 kişi</option>
+                                    <option value="6">6 kişi</option>
+                                    <option value="7">7 kişi</option>
+                                    <option value="8">8 kişi</option>
+                                    <option value="9">9 kişi</option>
+                                    <option value="10">10 kişi</option>
+                                </select>
+                                <span class="rez-hata"></span>
+                            </div>
+                        </div>
+
+                        <div class="rez-satir">
+                            <div class="rez-grup">
+                                <label for="tarih">Rezervasyon Tarihi *</label>
+                                <input type="date" id="tarih" class="rez-kutu">
+                                <span class="rez-hata"></span>
+                            </div>
+
+                            <div class="rez-grup">
+                                <label for="saat">Rezervasyon Saati *</label>
+                                <select id="saat" class="rez-kutu">
+                                    <option value="">Saat seçiniz</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                    <option value="21:00">21:00</option>
+                                </select>
+                                <span class="rez-hata"></span>
+                            </div>
+                        </div>
+
+                        <div class="rez-grup">
+                            <label for="notlar">Özel İstekler / Notlar (İsteğe Bağlı)</label>
+                            <textarea id="notlar" class="rez-kutu" rows="3" placeholder="Örn: Pencere kenarı bir masa olabilir mi?"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary rez-buton">Rezervasyonu Tamamla</button>
+                    </form>
+                </div>
+
+                <!-- ONAY VE ÖZET (başta gizli) -->
+                <div id="onayAlani" hidden>
+                    <div class="rez-onay-kutu">
+                        <h3>✅ Rezervasyonunuz Onaylandı!</h3>
+                        <p id="onayMesaji"></p>
+                    </div>
+
+                    <h2>Rezervasyon Özeti</h2>
+                    <ul class="summary-list">
+                        <li><span>Ad Soyad:</span> <strong id="ozetAd"></strong></li>
+                        <li><span>Telefon:</span> <strong id="ozetTelefon"></strong></li>
+                        <li><span>E-posta:</span> <strong id="ozetEposta"></strong></li>
+                        <li><span>Şube:</span> <strong id="ozetSube"></strong></li>
+                        <li><span>Tarih:</span> <strong id="ozetTarih"></strong></li>
+                        <li><span>Saat:</span> <strong id="ozetSaat"></strong></li>
+                        <li><span>Kişi Sayısı:</span> <strong id="ozetKisi"></strong></li>
+                        <li><span>Özel İstekler:</span> <strong id="ozetNot"></strong></li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ORTAK FOOTER -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Lezzet Durağı Restoranı. Tüm Hakları Saklıdır.</p>
+            <p><small>İnternet Programlama Ders Projesi - 4. Grup (Aslı, Muhammet, Ömer, Yusuf)</small></p>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById("rezervasyonFormu");
+
+        // Bugünün tarihi (örn: 2026-12-01). Takvimde geçmiş günleri kapatır.
+        const bugun = new Date().toLocaleDateString("en-CA");
+        document.getElementById("tarih").min = bugun;
+
+        let hataVar = false;
+
+        // Kutunun hemen altındaki kırmızı yazı alanına uyarı yazar
+        function hataYaz(id, mesaj) {
+            document.getElementById(id).nextElementSibling.textContent = mesaj;
+            hataVar = true;
+        }
+
+        form.addEventListener("submit", function (olay) {
+            olay.preventDefault();   // sayfanın yenilenmesini engeller
+            hataVar = false;
+
+            // Eski uyarıları temizle
+            const hatalar = document.querySelectorAll(".rez-hata");
+            for (let i = 0; i < hatalar.length; i++) {
+                hatalar[i].textContent = "";
+            }
+
+            // Kutulardaki bilgileri al (trim: baştaki ve sondaki boşlukları siler)
+            const ad = document.getElementById("adSoyad").value.trim();
+            const telefon = document.getElementById("telefon").value.replaceAll(" ", "");
+            const eposta = document.getElementById("eposta").value.trim();
+            const sube = document.getElementById("sube").value;
+            const kisi = document.getElementById("kisi").value;
+            const tarih = document.getElementById("tarih").value;
+            const saat = document.getElementById("saat").value;
+            let ozelIstek = document.getElementById("notlar").value.trim();
+
+            // Kontroller
+            if (!ad.includes(" ")) {
+                hataYaz("adSoyad", "Lütfen adınızı ve soyadınızı birlikte yazın. (Örn: Aslı Karayiğit)");
+            }
+
+            if (isNaN(telefon) || telefon.length < 10 || telefon.length > 11) {
+                hataYaz("telefon", "Telefon numarası sadece rakamlardan oluşmalı ve 10 veya 11 haneli olmalı.");
+            }
+
+            if (!eposta.includes("@") || !eposta.includes(".") || eposta.startsWith("@") || eposta.endsWith(".")) {
+                hataYaz("eposta", "Lütfen geçerli bir e-posta adresi yazın. (Örn: asli@mail.com)");
+            }
+
+            if (sube === "") { hataYaz("sube", "Lütfen bir şube seçin."); }
+            if (kisi === "") { hataYaz("kisi", "Lütfen kişi sayısını seçin."); }
+            if (saat === "") { hataYaz("saat", "Lütfen bir saat seçin."); }
+
+            if (tarih === "") {
+                hataYaz("tarih", "Lütfen rezervasyon tarihini seçin.");
+            } else if (tarih < bugun) {   // 2026-12-05 gibi yazılar alfabetik karşılaştırılabilir
+                hataYaz("tarih", "Geçmiş bir tarih için rezervasyon yapılamaz.");
+            }
+
+            // Hata varsa burada dur
+            if (hataVar) {
+                return;
+            }
+
+            // Hata yoksa özeti doldur
+            const parcalar = tarih.split("-");   // 2026-12-05 -> 05.12.2026
+            const tarihYazi = parcalar[2] + "." + parcalar[1] + "." + parcalar[0];
+
+            if (ozelIstek === "") {
+                ozelIstek = "Belirtilmedi";
+            }
+
+            document.getElementById("ozetAd").textContent = ad;
+            document.getElementById("ozetTelefon").textContent = telefon;
+            document.getElementById("ozetEposta").textContent = eposta;
+            document.getElementById("ozetSube").textContent = sube;
+            document.getElementById("ozetTarih").textContent = tarihYazi;
+            document.getElementById("ozetSaat").textContent = saat;
+            document.getElementById("ozetKisi").textContent = kisi + " kişi";
+            document.getElementById("ozetNot").textContent = ozelIstek;
+
+            document.getElementById("onayMesaji").textContent =
+                `Sayın ${ad}, ${sube} için ${tarihYazi} saat ${saat} rezervasyonunuz oluşturuldu. Sizi bekliyoruz!`;
+
+            // Formu gizle, onay ekranını göster
+            document.getElementById("formAlani").hidden = true;
+            document.getElementById("onayAlani").hidden = false;
+            document.getElementById("onayAlani").scrollIntoView();
+        });
+    </script>
+
+</body>
+</html>
