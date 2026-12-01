@@ -21,6 +21,7 @@ html {
     --border-color: #cbd5e1;
     --light-bg: #f8f9fa;
     --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --tipbox-color : #65bc33;
 }
 
 /* Sıfırlama (Reset) Kuralları */
@@ -112,7 +113,7 @@ body {
 
 .navbar a#tipbox-link:hover,
 .navbar a#tipbox-link.active {
-    background-color: #eec94e;
+    background-color: var(--tipbox-color);
     color: var(--dark-color);
     text-decoration: none;
 }
@@ -1120,13 +1121,13 @@ a:hover {
 }
 
 .tip-preset-btn:hover {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
+    border-color: var(--tipbox-color);
+    color: var(--tipbox-color);
 }
 
 .tip-preset-btn.active {
-    background-color: #eec94e;
-    border-color: #f6c524;
+    background-color: var(--tipbox-color);
+    border-color: var(--tipbox-color);;
     color: var(--white);
 }
 
@@ -1210,7 +1211,7 @@ a:hover {
     border-bottom: none;
     padding-top: 14px;
     font-size: 1.1rem;
-    color: var(--primary-color);
+    color: var(--tipbox-color);
 }
 
 .tip-security-note {
