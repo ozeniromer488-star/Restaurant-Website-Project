@@ -135,3 +135,84 @@ kategoriButonlari.forEach((buton) => {
         menuyuFiltrele();
     });
 });
+
+
+
+
+
+// ==========================================================================
+// PORSİYON FİYAT GÜNCELLEME VE YEMEK DETAY SAYFASINA VERİ TAŞIMA
+// ==========================================================================
+
+const tumYemekKartlari = document.querySelectorAll('.food-list-item');
+
+tumYemekKartlari.forEach((kart) => {
+    const porsiyonKutusu = kart.querySelector('.portion-box');
+    const porsiyonSecici = kart.querySelector('.portion-box select');
+    const fiyatEtiketi = kart.querySelector('.title-price-row .price');
+
+    // 1) Porsiyon değiştiğinde karttaki fiyatı anlık güncelle
+    if (porsiyonSecici && fiyatEtiketi) {
+        porsiyonSecici.addEventListener('change', () => {
+            const seciliMetin = porsiyonSecici.options[porsiyonSecici.selectedIndex].text;
+            const fiyatEslesme = seciliMetin.match(/(\d+\s*₺)/);
+            if (fiyatEslesme) {
+                fiyatEtiketi.textContent = fiyatEslesme[1];
+            }
+        });
+    }
+
+    // 2) Her karta "Detay Sayfasında İncele" butonu ekle
+    if (porsiyonKutusu) {
+        const aksiyonSatiri = document.createElement('div');
+        aksiyonSatiri.className = 'food-card-actions';
+
+        const detayButonu = document.createElement('button');
+        detayButonu.type = 'button';
+        detayButonu.className = 'btn-detail-link';
+        detayButonu.textContent = 'Detay Sayfasında İncele →';
+
+        // Porsiyon kutusu ile butonu aynı satırda yan yana yerleştir
+        porsiyonKutusu.parentNode.insertBefore(aksiyonSatiri, porsiyonKutusu);
+        aksiyonSatiri.appendChild(porsiyonKutusu);
+        aksiyonSatiri.appendChild(detayButonu);
+
+        // 3) Butona tıklanınca bu yemeğin tüm verilerini oku, kaydet ve detay sayfasına git
+        detayButonu.addEventListener('click', () => {
+            const gorsel = kart.querySelector('.food-img-wrapper img');
+            const porsiyonlar = Array.from(porsiyonSecici.options).map((opt) => opt.text);
+            const malzemeler = Array.from(kart.querySelectorAll('.ingredients-list li')).map((li) => li.textContent.trim());
+            const alerjenler = Array.from(kart.querySelectorAll('.allergen-box-sm .badge')).map((badge) => ({
+                metin: badge.textContent.trim(),
+                sinif: badge.className
+            }));
+            const besinSatirlari = Array.from(kart.querySelectorAll('.nutrition-table tbody tr')).map((tr) => {
+                const hucreler = tr.querySelectorAll('td');
+                return {
+                    oge: hucreler[0]?.textContent.trim() || '',
+                    miktar: hucreler[1]?.textContent.trim() || '',
+                    gunluk: hucreler[2]?.textContent.trim() || ''
+                };
+            });
+
+            const secilenYemek = {
+                ad: kart.querySelector('.title-price-row h2')?.textContent.trim() || '',
+                kategori: kart.querySelector('.card-badge')?.textContent.trim() || '',
+                fiyat: fiyatEtiketi?.textContent.trim() || '',
+                aciklama: kart.querySelector('.description')?.textContent.trim() || '',
+                gorselSrc: gorsel?.getAttribute('src') || '',
+                gorselAlt: gorsel?.getAttribute('alt') || '',
+                porsiyonlar: porsiyonlar,
+                seciliPorsiyonIndex: porsiyonSecici ? porsiyonSecici.selectedIndex : 0,
+                malzemeler: malzemeler,
+                alerjenler: alerjenler,
+                besinBaslik: kart.querySelector('.nutrition-col h4')?.textContent.trim() || '📊 Besin Değerleri',
+                besinSatirlari: besinSatirlari
+            };
+
+            // Veriyi tarayıcı hafızasına (localStorage) kaydet ve detay sayfasına geç
+            localStorage.setItem('secilenYemek', JSON.stringify(secilenYemek));
+            window.location.href = 'yemek-detay.html?secili=1';
+        });
+    }
+});
