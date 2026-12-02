@@ -235,7 +235,6 @@ body {
 
 .hero-content h1 {
     color : white;
-    font-size: 2.8rem;
     font-weight: 700;
     margin-bottom: 20px;
     text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7); /* Manzara üzerinde yazının net okunması için gölge */
@@ -1784,4 +1783,100 @@ a:hover {
 .btn-back-menu:hover {
     background-color: var(--dark-color);
     color: var(--white);
+}
+
+
+/* ==========================================================================
+   10. EK RESPONSIVE DÜZELTMELER (TABLET VE MOBİL CİLA)
+   ========================================================================== */
+
+/* Tablet aralığında üst menünün sıkışmasını önler */
+@media (max-width: 960px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    .navbar {
+        width: 100%;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .navbar ul li:first-child,
+    .navbar ul li:last-child {
+        margin-left: 0;
+    }
+}
+
+
+
+/* Mobil cihazlar için başlık, buton ve taşma korumaları */
+@media (max-width: 600px) {
+    .hero {
+        padding: 75px 16px;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+        line-height: 1.25;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .btn-secondary {
+        margin-left: 0;
+    }
+
+    .title-price-row,
+    .detail-title-row {
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .title-price-row .price {
+        white-space: nowrap;
+        font-size: 1.35rem;
+    }
+
+    .portion-box,
+    .portion-selector {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .form-select-sm,
+    .form-select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .btn-detail-link {
+        width: 100%;
+        text-align: center;
+    }
+
+    .food-detail-container {
+        padding: 18px;
+        gap: 24px;
+    }
+
+    .detail-img {
+        height: 240px;
+    }
 }
