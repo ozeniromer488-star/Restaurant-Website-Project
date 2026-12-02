@@ -67,11 +67,21 @@ body {
    2. HEADER VE NAVİGASYON (MENÜ BAR)
    ========================================================================== */
 .main-header {
+    --header-bottom-color: var(--primary-color); /* Varsayılan alt renk: kırmızı */
     background-color: var(--dark-color);
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     position: sticky;
     top: 0;
     z-index: 100;
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            rgba(44, 62, 80, 0.03) 0px,
+            rgba(44, 62, 80, 0.03) 1px,
+            transparent 5px,
+            transparent 14px
+        ),
+        linear-gradient(180deg, var(--dark-color) 0%, var(--header-bottom-color) 100%);
 }
 
 .nav-container {
@@ -318,11 +328,15 @@ body {
 
 .cta-section h2 {
     margin-bottom: 15px;
+    color: var(--white);
+    letter-spacing: 3px;
+    
 }
 
 .cta-section p {
     margin-bottom: 25px;
-    color: #ccc;
+    color: var(--white);
+    letter-spacing: 1.5px;
 }
 .cta-section .btn {
     position: relative;
