@@ -194,6 +194,24 @@ body {
     color: var(--dark-color);
     text-decoration: none;
 }
+.navbar a#tipbox-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1;
+}
+
+.tipbox-icon {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    transform: translateY(1.5px);
+    transition: transform 0.3s ease;
+}
+
+.navbar a#tipbox-link:hover .tipbox-icon {
+    transform: translateY(0px) scale(1.08);
+}
 /* ==========================================================================
    3. HERO (ANA BANNER) BÖLÜMÜ (İSTANBUL & TERAS RESTORAN KONSEPTİ)
    ========================================================================== */
