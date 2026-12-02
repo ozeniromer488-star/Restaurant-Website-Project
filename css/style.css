@@ -1695,3 +1695,75 @@ a:hover {
         padding: 20px;
     }
 }
+
+/* Menü Kartı Alt Satır: Porsiyon + Detay Sayfası Butonu */
+.food-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-detail-link {
+    padding: 9px 16px;
+    background-color: var(--dark-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-detail-link:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* Yemek Detay Sayfası Başlık + Fiyat Satırı ve Aksiyon Butonları */
+.detail-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.detail-price {
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+.dish-intro {
+    text-align: left;
+}
+
+.detail-page-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.detail-page-actions .btn {
+    flex: 1;
+    text-align: center;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+}
+
+.btn-back-menu {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: 1.5px solid var(--border-color);
+}
+
+.btn-back-menu:hover {
+    background-color: var(--dark-color);
+    color: var(--white);
+}
