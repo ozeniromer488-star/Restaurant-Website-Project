@@ -1,99 +1,150 @@
-// ==========================================================================
-// YEMEK DETAY SAYFASI DİNAMİK İÇERİK YÜKLEME VE PORSİYON FİYATI
-// ==========================================================================
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Durağı | Yemek Detayı</title>
+    <!-- Ortak CSS Dosyamız -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-const porsiyonSelect = document.getElementById('portion');
-const fiyatAlani = document.getElementById('detayFiyat');
+    <!-- ORTAK HEADER (SİTE ÜST MENÜSÜ) -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🍴 Lezzet Durağı</a>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Anasayfa</a></li>
+                    <li><a href="menu.html">Menümüz</a></li>
+                    <li><a href="yemek-detay.html" id="detayNavLink" class="active">Günün Yemeği</a></li>
+                    <li><a href="rezervasyon.html">Masa Rezerve Et</a></li>
+                    <li><a href="subeler.html">Şubeler & Saatler</a></li>
+                    <li><a href="tipbox.html" id="tipbox-link">TipBox</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-// Porsiyon değiştiğinde detay sayfasındaki fiyatı da güncelle
-function detayFiyatiniGuncelle() {
-    if (!porsiyonSelect || !fiyatAlani) return;
-    const seciliMetin = porsiyonSelect.options[porsiyonSelect.selectedIndex]?.text || '';
-    const fiyatEslesme = seciliMetin.match(/(\d+\s*₺)/);
-    if (fiyatEslesme) {
-        fiyatAlani.textContent = fiyatEslesme[1];
-    }
-}
+    <main>
+        <!-- SAYFA BAŞLIK ALANI -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Yemek Detayı & Besin Değerleri</h1>
+                <p>Seçilen lezzetin tüm malzemeleri, porsiyon seçenekleri ve besin değerleri.</p>
+            </div>
+        </section>
 
-if (porsiyonSelect) {
-    porsiyonSelect.addEventListener('change', detayFiyatiniGuncelle);
-}
+        <!-- YEMEK DETAY ANA İÇERİK -->
+        <section class="food-detail-container container">
 
-// URL'de ?secili=1 varsa menüden gelen yemeği localStorage'dan okuyup ekrana bas
-const urlParametreleri = new URLSearchParams(window.location.search);
-const kayitliVeri = localStorage.getItem('secilenYemek');
+            <!-- SOL KOLON: Görsel ve Alerjen Uyarısı -->
+            <div class="detail-media">
+                <img id="detayGorsel" src="images/kuzu-pirzola.jpg" alt="Izgara Kuzu Pirzola" class="detail-img">
 
-if (urlParametreleri.get('secili') === '1' && kayitliVeri) {
-    const yemek = JSON.parse(kayitliVeri);
-    // Menüden gelindiyse navbar'daki link yazısını "Yemek Detay" olarak değiştir
-    const detayNavLink = document.getElementById('detayNavLink');
-    if (detayNavLink) {
-        detayNavLink.textContent = 'Yemek Detay';
-    }
+                <!-- ALERJEN UYARI KUTUSU -->
+                <div class="allergen-box">
+                    <h4>⚠️ Alerjen Uyarısı</h4>
+                    <div id="detayAlerjenler" class="allergen-tags">
+                        <span class="badge badge-warning">Gluten İçerebilir</span>
+                        <span class="badge badge-info">Süt Ürünü (Tereyağı)</span>
+                    </div>
+                </div>
 
-    // Sekme başlığı ve temel bilgiler
-    document.title = `Lezzet Durağı | ${yemek.ad}`;
-    document.getElementById('detayKategori').textContent = yemek.kategori;
-    document.getElementById('detayBaslik').textContent = yemek.ad;
-    document.getElementById('detayAciklama').textContent = yemek.aciklama;
-    fiyatAlani.textContent = yemek.fiyat;
+                <!-- SAYFALAR ARASI AKIŞ BUTONLARI -->
+                <div class="detail-page-actions">
+                    <a href="menu.html" class="btn btn-back-menu">← Menüye Dön</a>
+                </div>
+            </div>
 
-    // Görsel
-    const gorselEl = document.getElementById('detayGorsel');
-    gorselEl.src = yemek.gorselSrc;
-    gorselEl.alt = yemek.gorselAlt || yemek.ad;
+            <!-- SAĞ KOLON: Başlık, Porsiyon, İçindekiler ve Besin Tablosu -->
+            <div class="detail-info">
+                <span id="detayKategori" class="category-tag">Ana Yemekler</span>
+                <div class="detail-title-row">
+                    <h2 id="detayBaslik">Izgara Kuzu Pirzola</h2>
+                    <span id="detayFiyat" class="detail-price">480 ₺</span>
+                </div>
+                <p id="detayAciklama" class="dish-intro">Özel baharat tuzu ve sızma zeytinyağı ile 24 saat marine edilmiş, odun kömüründe pişirilmiş kuzu pirzola.</p>
 
-    // Porsiyon seçeneklerini doldur
-    porsiyonSelect.innerHTML = '';
-    yemek.porsiyonlar.forEach((porsiyonMetni, index) => {
-        const option = document.createElement('option');
-        option.value = index;
-        option.textContent = porsiyonMetni;
-        porsiyonSelect.appendChild(option);
-    });
-    porsiyonSelect.selectedIndex = yemek.seciliPorsiyonIndex || 0;
-    detayFiyatiniGuncelle();
+                <!-- PORSİYON SEÇİMİ -->
+                <div class="portion-selector">
+                    <label for="portion"><strong>Porsiyon Seçimi:</strong></label>
+                    <select id="portion" name="portion" class="form-select">
+                        <option value="1">Tek Porsiyon (250g) - 480 ₺</option>
+                        <option value="1.5">1.5 Porsiyon (375g) - 680 ₺</option>
+                        <option value="2">Çift Porsiyon (500g) - 890 ₺</option>
+                    </select>
+                </div>
 
-    // Malzemeler listesini doldur
-    const malzemeListesi = document.getElementById('detayMalzemeler');
-    malzemeListesi.innerHTML = '';
-    yemek.malzemeler.forEach((malzeme) => {
-        const li = document.createElement('li');
-        li.textContent = malzeme;
-        malzemeListesi.appendChild(li);
-    });
+                <!-- 1. İÇİNDEKİLER / MALZEMELER LİSTESİ -->
+                <div class="ingredients-block">
+                    <h3>🥗 İçindekiler & Malzemeler</h3>
+                    <ul id="detayMalzemeler" class="ingredients-list">
+                        <li>Taze Kuzu Pirzola (250g)</li>
+                        <li>Sızma Zeytinyağı & Deniz Tuzu</li>
+                        <li>Taze Biberiye & Kekik</li>
+                        <li>Közlenmiş Çeri Domates ve Biber</li>
+                        <li>Ev Yapımı Tereyağlı Patates Püresi</li>
+                    </ul>
+                </div>
 
-    // Alerjen rozetlerini doldur
-    const alerjenAlani = document.getElementById('detayAlerjenler');
-    alerjenAlani.innerHTML = '';
-    yemek.alerjenler.forEach((alerjen) => {
-        const span = document.createElement('span');
-        span.className = alerjen.sinif;
-        span.textContent = alerjen.metin;
-        alerjenAlani.appendChild(span);
-    });
+                <!-- 2. BESİN DEĞERLERİ TABLOSU -->
+                <div class="nutrition-block">
+                    <h3 id="detayBesinBaslik">📊 Besin Değerleri (100g İçin)</h3>
+                    <table class="nutrition-table">
+                        <thead>
+                            <tr>
+                                <th>Besin Öğesi</th>
+                                <th>Miktar</th>
+                                <th>Günlük İhtiyaç (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detayBesinGovde">
+                            <tr>
+                                <td>Kalori (Enerji)</td>
+                                <td><strong>280 kcal</strong></td>
+                                <td>%14</td>
+                            </tr>
+                            <tr>
+                                <td>Protein</td>
+                                <td><strong>24 g</strong></td>
+                                <td>%48</td>
+                            </tr>
+                            <tr>
+                                <td>Yağ (Toplam)</td>
+                                <td><strong>20 g</strong></td>
+                                <td>%28</td>
+                            </tr>
+                            <tr>
+                                <td>&nbsp;&nbsp;↳ Doymuş Yağ</td>
+                                <td>8 g</td>
+                                <td>%40</td>
+                            </tr>
+                            <tr>
+                                <td>Karbonhidrat</td>
+                                <td><strong>2 g</strong></td>
+                                <td>%1</td>
+                            </tr>
+                            <tr>
+                                <td>Sodyum (Tuz)</td>
+                                <td><strong>350 mg</strong></td>
+                                <td>%15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    // Besin değerleri tablosunu doldur
-    document.getElementById('detayBesinBaslik').textContent = yemek.besinBaslik;
-    const besinGovde = document.getElementById('detayBesinGovde');
-    besinGovde.innerHTML = '';
-    yemek.besinSatirlari.forEach((satir) => {
-        const tr = document.createElement('tr');
+    <!-- ORTAK FOOTER (SİTE ALTI) -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Lezzet Durağı Restoranı. Tüm Hakları Saklıdır.</p>
+            <p><small>İnternet Programlama Ders Projesi - 4. Grup (Aslı, Muhammet, Ömer, Yusuf)</small></p>
+        </div>
+    </footer>
 
-        const tdOge = document.createElement('td');
-        tdOge.textContent = satir.oge;
-
-        const tdMiktar = document.createElement('td');
-        const strong = document.createElement('strong');
-        strong.textContent = satir.miktar;
-        tdMiktar.appendChild(strong);
-
-        const tdGunluk = document.createElement('td');
-        tdGunluk.textContent = satir.gunluk;
-
-        tr.appendChild(tdOge);
-        tr.appendChild(tdMiktar);
-        tr.appendChild(tdGunluk);
-        besinGovde.appendChild(tr);
-    });
-}
+    <script src="js/yemek-detay.js"></script>
+</body>
+</html>
