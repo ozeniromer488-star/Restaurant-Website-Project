@@ -1465,7 +1465,7 @@ a:hover {
         flex-direction: column;
         gap: 12px;
         padding: 12px 15px;
-
+    }
         .navbar {
         width: 100%;
     }
@@ -1474,7 +1474,7 @@ a:hover {
     .navbar ul li:last-child {
         margin-left: 0;
     }
-    }
+    
 
     .navbar ul {
         flex-wrap: wrap;
