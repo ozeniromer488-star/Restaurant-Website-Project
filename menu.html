@@ -36,23 +36,39 @@
             </div>
         </section>
 
+        
         <!-- ARAMA VE KATEGORİ FİLTRE BUTONLARI -->
-        <section class="container filter-section">
-            <div class="search-box">
-                <input type="text" placeholder="Yemek veya kategori ara..." aria-label="Yemek Ara">
-                <button type="button" class="btn btn-primary">Ara 🔍</button>
-            </div>
+<section class="container filter-section">
+    <div class="search-box">
+        <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input 
+                type="text" 
+                id="menuSearchInput" 
+                placeholder="Yemek, malzeme veya kategori ara (örn: kuzu, mantar, künefe)..." 
+                aria-label="Yemek Ara"
+                autocomplete="off"
+            >
+            <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Aramayı Temizle" hidden>✕</button>
+        </div>
+        <button type="button" id="menuSearchBtn" class="btn btn-primary search-submit-btn">Ara</button>
+    </div>
 
-            <!-- Kategori Çapa Bağlantıları -->
-            <div class="category-buttons">
-                <a href="#tum-menu" class="filter-btn active">Tümü</a>
-                <a href="#corbalar" class="filter-btn">🥣 Çorbalar</a>
-                <a href="#ana-yemekler" class="filter-btn">🥩 Ana Yemekler</a>
-                <a href="#ara-sicaklar" class="filter-btn">🍤 Ara Sıcaklar</a>
-                <a href="#tatlilar" class="filter-btn">🍰 Tatlılar</a>
-                <a href="#icecekler" class="filter-btn">🥤 İçecekler</a>
-            </div>
-        </section>
+    <!-- Canlı Sonuç Bilgisi -->
+    <p id="searchResultInfo" class="search-result-info" hidden></p>
+
+    <!-- Kategori Filtre Butonları -->
+    <div class="category-buttons">
+        <button type="button" class="filter-btn active" data-category="tumu">Tümü</button>
+        <button type="button" class="filter-btn" data-category="corbalar">🥣 Çorbalar</button>
+        <button type="button" class="filter-btn" data-category="ana-yemekler">🥩 Ana Yemekler</button>
+        <button type="button" class="filter-btn" data-category="ara-sicaklar">🍤 Ara Sıcaklar</button>
+        <button type="button" class="filter-btn" data-category="tatlilar">🍰 Tatlılar</button>
+        <button type="button" class="filter-btn" data-category="icecekler">🥤 İçecekler</button>
+    </div>
+</section>
+
+
 
         <!-- KATEGORİLERE GÖRE LİSTELENEN YEMEK KARTLARI -->
         <section class="container menu-list-container">
@@ -1217,7 +1233,7 @@
                         </div>
                     </details>
                 </article>
-
+            </section>
             <!-- ========================================== -->
             <!-- 5. BÖLÜM: İÇECEKLER                        -->
             <!-- ========================================== -->
@@ -1504,7 +1520,13 @@
                     </details>
                 </article>
             </section>
-
+            <!-- Arama Sonucu Bulunamadı Kutusu -->
+<div id="noResultsBox" class="no-results-box" hidden>
+    <div class="no-results-icon">🍽️</div>
+    <h3>Aradığınız lezzet bulunamadı</h3>
+    <p>Farklı bir yemek adı, malzeme (ör. "tereyağı", "fıstık") veya kategori deneyebilirsiniz.</p>
+    <button type="button" id="resetSearchBtn" class="btn btn-primary">Tüm Menüyü Göster</button>
+</div>
         </section>
     </main>
 
@@ -1515,6 +1537,8 @@
             <p><small>İnternet Programlama Ders Projesi - 4. Grup (Aslı, Muhammet, Ömer, Yusuf)</small></p>
         </div>
     </footer>
+
+    <script src="js/menu.js"></script>
 
 </body>
 </html>
