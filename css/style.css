@@ -81,7 +81,7 @@ body {
             transparent 5px,
             transparent 14px
         ),
-        linear-gradient(180deg, var(--dark-color) 0%, var(--header-bottom-color) 100%);
+        linear-gradient(180deg, rgb(89, 6, 89) 0%, var(--header-bottom-color) 100%);
 }
 
 .nav-container {
