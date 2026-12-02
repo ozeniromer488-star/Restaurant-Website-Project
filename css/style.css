@@ -13,19 +13,6 @@ html {
     font-weight: normal;
     font-style: normal;
 }
-@font-face {
-    font-family: 'OzelFontum2';
-    src: url('../Fonts/Yesteryear-Regular.ttf') format('truetype'); /* .woff2 ise format('woff2') yaz */
-    font-weight: normal;
-    font-style: normal;
-}
-@font-face {
-    font-family: 'OzelFontum3';
-    src: url('../Fonts/LobsterTwo-Italic.ttf') format('truetype'); /* .woff2 ise format('woff2') yaz */
-    font-weight: normal;
-    font-style: normal;
-}
-
 :root {
     --primary-color: #c0392b;     /* Restoran temasına uygun canlı sıcak kırmızı */
     --primary-dark: #962d22;      /* Buton hover halleri için koyu kırmızı */
