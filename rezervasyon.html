@@ -20,18 +20,7 @@
                     <li><a href="yemek-detay.html">Günün Yemeği</a></li>
                     <li><a href="rezervasyon.html" class="active">Masa Rezerve Et</a></li>
                     <li><a href="subeler.html">Şubeler & Saatler</a></li>
-                    <li>
-    <a href="tipbox.html" id="tipbox-link">
-        <svg class="tipbox-icon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="5" width="20" height="14" rx="2"/>
-            <path d="M12 8.5v7"/>
-            <path d="M14.2 10.2c0-1-1-1.7-2.2-1.7s-2.2.7-2.2 1.7c0 1 1 1.5 2.2 1.8 1.2.3 2.2.8 2.2 1.8 0 1-1 1.7-2.2 1.7s-2.2-.7-2.2-1.7"/>
-            <circle cx="6" cy="12" r="0.8" fill="currentColor" stroke="none"/>
-            <circle cx="18" cy="12" r="0.8" fill="currentColor" stroke="none"/>
-        </svg>
-        TipBox
-    </a>
-</li>
+                    <li><a href="tipbox.html" id="tipbox-link">TipBox</a></li>
                 </ul>
             </nav>
         </div>
@@ -136,7 +125,7 @@
 
                         <div class="rez-grup">
                             <label for="notlar">Özel İstekler / Notlar (İsteğe Bağlı)</label>
-                            <textarea maxlength="175" id="notlar" class="rez-kutu" rows="3" placeholder="Örn: Pencere kenarı bir masa olabilir mi?"></textarea>
+                            <textarea id="notlar" class="rez-kutu" rows="3" placeholder="Örn: Pencere kenarı bir masa olabilir mi?"></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary rez-buton">Rezervasyonu Tamamla</button>
@@ -175,97 +164,7 @@
         </div>
     </footer>
 
-    <script>
-        const form = document.getElementById("rezervasyonFormu");
-
-        // Bugünün tarihi (örn: 2026-12-01). Takvimde geçmiş günleri kapatır.
-        const bugun = new Date().toLocaleDateString("en-CA");
-        document.getElementById("tarih").min = bugun;
-
-        let hataVar = false;
-
-        // Kutunun hemen altındaki kırmızı yazı alanına uyarı yazar
-        function hataYaz(id, mesaj) {
-            document.getElementById(id).nextElementSibling.textContent = mesaj;
-            hataVar = true;
-        }
-
-        form.addEventListener("submit", function (olay) {
-            olay.preventDefault();   // sayfanın yenilenmesini engeller
-            hataVar = false;
-
-            // Eski uyarıları temizle
-            const hatalar = document.querySelectorAll(".rez-hata");
-            for (let i = 0; i < hatalar.length; i++) {
-                hatalar[i].textContent = "";
-            }
-
-            // Kutulardaki bilgileri al (trim: baştaki ve sondaki boşlukları siler)
-            const ad = document.getElementById("adSoyad").value.trim();
-            const telefon = document.getElementById("telefon").value.replaceAll(" ", "");
-            const eposta = document.getElementById("eposta").value.trim();
-            const sube = document.getElementById("sube").value;
-            const kisi = document.getElementById("kisi").value;
-            const tarih = document.getElementById("tarih").value;
-            const saat = document.getElementById("saat").value;
-            let ozelIstek = document.getElementById("notlar").value.trim();
-
-            // Kontroller
-            if (!ad.includes(" ")) {
-                hataYaz("adSoyad", "Lütfen adınızı ve soyadınızı birlikte yazın. (Örn: Aslı Karayiğit)");
-            }
-
-            if (isNaN(telefon) || telefon.length < 10 || telefon.length > 11) {
-                hataYaz("telefon", "Telefon numarası sadece rakamlardan oluşmalı ve 10 veya 11 haneli olmalı.");
-            }
-
-            if (!eposta.includes("@") || !eposta.includes(".") || eposta.startsWith("@") || eposta.endsWith(".")) {
-                hataYaz("eposta", "Lütfen geçerli bir e-posta adresi yazın. (Örn: asli@mail.com)");
-            }
-
-            if (sube === "") { hataYaz("sube", "Lütfen bir şube seçin."); }
-            if (kisi === "") { hataYaz("kisi", "Lütfen kişi sayısını seçin."); }
-            if (saat === "") { hataYaz("saat", "Lütfen bir saat seçin."); }
-
-            if (tarih === "") {
-                hataYaz("tarih", "Lütfen rezervasyon tarihini seçin.");
-            } else if (tarih < bugun) {   // 2026-12-05 gibi yazılar alfabetik karşılaştırılabilir
-                hataYaz("tarih", "Geçmiş bir tarih için rezervasyon yapılamaz.");
-            }
-
-            // Hata varsa burada dur
-            if (hataVar) {
-                return;
-            }
-
-            // Hata yoksa özeti doldur
-            const parcalar = tarih.split("-");   // 2026-12-05 -> 05.12.2026
-            const tarihYazi = parcalar[2] + "." + parcalar[1] + "." + parcalar[0];
-
-            if (ozelIstek === "") {
-                ozelIstek = "Belirtilmedi";
-            }
-
-            document.getElementById("ozetAd").textContent = ad;
-            document.getElementById("ozetTelefon").textContent = telefon;
-            document.getElementById("ozetEposta").textContent = eposta;
-            document.getElementById("ozetSube").textContent = sube;
-            document.getElementById("ozetTarih").textContent = tarihYazi;
-            document.getElementById("ozetSaat").textContent = saat;
-            document.getElementById("ozetKisi").textContent = kisi + " kişi";
-            document.getElementById("ozetNot").textContent = ozelIstek;
-
-            document.getElementById("onayMesaji").textContent =
-                `Sayın ${ad}, ${sube} için ${tarihYazi} saat ${saat} rezervasyonunuz oluşturuldu. Sizi bekliyoruz!`;
-
-            // Formu gizle, onay ekranını göster
-            document.getElementById("formAlani").hidden = true;
-            document.getElementById("onayAlani").hidden = false;
-            document.getElementById("onayAlani").scrollIntoView();
-        });
-    </script>
-    <!--ELLESMEN -->
-    <script src="js/main.js"></script>
+    <script src="js/rezervasyon.js"></script>
 
 </body>
 </html>
