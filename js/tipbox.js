@@ -78,4 +78,4 @@ const presetButtons = document.querySelectorAll('.tip-preset-btn');
 
             noteInput.value = '';
             successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
+        }); 
