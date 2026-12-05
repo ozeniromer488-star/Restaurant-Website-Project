@@ -4,4 +4,4 @@ if (window.location.pathname.includes('tipbox.html')) {
     header.style.setProperty('--header-bottom-color', 'var(--tipbox-color)');
 } else {
     header.style.setProperty('--header-bottom-color', 'var(--primary-color)');
-} 
+}
