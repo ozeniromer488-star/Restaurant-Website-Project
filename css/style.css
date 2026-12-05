@@ -1,18 +1,18 @@
-/*==========================================================================
-   1. GENEL AYARLAR VE DEĞİŞKENLER (VARIABLES)
+/* ==========================================================================
+   1. GENEL AYARLAR, FONT VE DEĞİŞKENLER (VARIABLES)
    ========================================================================== */
-    /* Yumuşak Kaydırma (Smooth Scroll) */
 html {
     scroll-behavior: smooth;
 }
 
-/*FONTS*/
+/* Özel Yazı Tipi */
 @font-face {
     font-family: 'OzelFontum';
-    src: url('../Fonts/Federo-Regular.ttf') format('truetype'); /* .woff2 ise format('woff2') yaz */
+    src: url('../Fonts/Federo-Regular.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
+
 :root {
     --primary-color: #c0392b;     /* Restoran temasına uygun canlı sıcak kırmızı */
     --primary-dark: #962d22;      /* Buton hover halleri için koyu kırmızı */
@@ -22,7 +22,7 @@ html {
     --light-color: #f7f3eb;       /* Kart içi ve açık alanlar için sıcak krem */
     --white: #ffffff;
     --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --font-secondary : 'OzelFontum',Tahoma,Geneva,Verdana,sans-serif;
+    --font-secondary: 'OzelFontum', Tahoma, Geneva, Verdana, sans-serif;
     --transition: all 0.3s ease;
     /* Menü ve yemek detaylarında kullanılan ortak değişkenler */
     --border-color: #dfd6c7;      /* Soğuk gri yerine sıcak keten kenarlık */
@@ -35,7 +35,7 @@ html {
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box; /* Element genişliklerine padding ve border dahil edilir */
+    box-sizing: border-box;
 }
 
 body {
@@ -69,7 +69,7 @@ body {
 .main-header {
     --header-bottom-color: var(--primary-color); /* Varsayılan alt renk: kırmızı */
     background-color: var(--dark-color);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -85,7 +85,7 @@ body {
 }
 
 .nav-container {
-    max-width: 100%;      /* Ekranın solundan sağına tam yayılsın */
+    max-width: 100%;
     padding: 15px 32px;
     display: flex;
     align-items: center;
@@ -95,7 +95,7 @@ body {
 .logo {
     position: relative;
     display: inline-block;
-    flex-shrink: 0;       /* Logo dar ekranda kırılmasın */
+    flex-shrink: 0;
     white-space: nowrap;
     font-size: 1.5rem;
     font-weight: bold;
@@ -113,16 +113,16 @@ body {
     right: 12px;
     bottom: 4px;
     height: 2px;
-    background-color: currentColor; /* Yazı rengiyle (beyaz) otomatik eşleşir */
+    background-color: currentColor;
     transform: scaleX(0);
-    transform-origin: left center;  /* Çizgi soldan sağa doğru uzar */
+    transform-origin: left center;
     transition: transform 0.3s ease;
 }
 
 .logo:hover {
     background-color: var(--primary-color);
     color: var(--white);
-    text-decoration: none; /* Genel a:hover alt çizgisini engeller */
+    text-decoration: none;
 }
 
 .logo:hover::after {
@@ -130,7 +130,7 @@ body {
 }
 
 .navbar {
-    flex: 1;              /* Logodan sonra kalan tüm alanı kapla */
+    flex: 1;
 }
 
 .navbar ul {
@@ -141,11 +141,8 @@ body {
     width: 100%;
 }
 
-/* İlk linki sağa, son linki (TipBox) en sağa iter -> ortadaki 5 link kalan alanı tam ortalar */
-.navbar ul li:first-child {
-    margin-left: auto;
-}
-
+/* İlk linki sağa, son linki (TipBox) en sağa iter -> ortadaki linkler alanı ortalar */
+.navbar ul li:first-child,
 .navbar ul li:last-child {
     margin-left: auto;
 }
@@ -171,9 +168,9 @@ body {
     right: 10px;
     bottom: 3px;
     height: 2px;
-    background-color: currentColor; /* Yazı rengiyle (beyaz veya koyu lacivert) otomatik eşleşir */
+    background-color: currentColor;
     transform: scaleX(0);
-    transform-origin: left center;  /* Çizginin soldan sağa uzamasını sağlar */
+    transform-origin: left center;
     transition: transform 0.3s ease;
 }
 
@@ -181,11 +178,18 @@ body {
 .navbar a.active {
     background-color: var(--primary-color);
     color: var(--white);
-    text-decoration: none; /* Genel a:hover alt çizgisini kapatır */
+    text-decoration: none;
 }
 
 .navbar a:hover::after {
     transform: scaleX(1);
+}
+
+.navbar a#tipbox-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1;
 }
 
 .navbar a#tipbox-link:hover,
@@ -193,12 +197,6 @@ body {
     background-color: var(--tipbox-color);
     color: var(--dark-color);
     text-decoration: none;
-}
-.navbar a#tipbox-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    line-height: 1;
 }
 
 .tipbox-icon {
@@ -212,13 +210,13 @@ body {
 .navbar a#tipbox-link:hover .tipbox-icon {
     transform: translateY(0px) scale(1.08);
 }
+
 /* ==========================================================================
-   3. HERO (ANA BANNER) BÖLÜMÜ (İSTANBUL & TERAS RESTORAN KONSEPTİ)
+   3. HERO (ANA BANNER) VE ORTAK BUTON STİLLERİ
    ========================================================================== */
 .hero {
-    /* İstanbul Boğazı manzaralı şık restoran terası / dış mekan görseli */
-    background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
-                url('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1600&q=80');
+    background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+                url('../images/hero-bg.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -234,13 +232,13 @@ body {
 }
 
 .hero-content h1 {
-    color : white;
-    font-weight: 700;
-    margin-bottom: 20px;
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7); /* Manzara üzerinde yazının net okunması için gölge */
+    color: var(--white);
     font-family: 'OzelFontum';
     font-size: 50px;
+    font-weight: 700;
     letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .hero-content p {
@@ -249,7 +247,7 @@ body {
     text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
 }
 
-/* BUTON STİLLERİ */
+/* Ortak Buton Stilleri */
 .btn {
     display: inline-block;
     padding: 12px 28px;
@@ -260,9 +258,11 @@ body {
     transition: var(--transition);
     cursor: pointer;
 }
+
 .btn:hover {
     text-decoration: none;
 }
+
 .btn-primary {
     background-color: var(--primary-color);
     color: var(--white);
@@ -288,6 +288,7 @@ body {
     color: var(--dark-color);
     transform: translateY(-2px);
 }
+
 /* ==========================================================================
    4. ÖZELLİKLER (FEATURES) BÖLÜMÜ
    ========================================================================== */
@@ -303,10 +304,10 @@ body {
 }
 
 .features-grid {
-    display: flex; /* Kartları yan yana dizmek için Flexbox */
+    display: flex;
     justify-content: space-between;
     gap: 30px;
-    flex-wrap: wrap; /* Mobilde alt alta geçebilmesi için */
+    flex-wrap: wrap;
 }
 
 .feature-card {
@@ -315,12 +316,12 @@ body {
     background-color: var(--light-color);
     padding: 30px 20px;
     border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     transition: var(--transition);
 }
 
 .feature-card:hover {
-    transform: translateY(-5px); /* Üzerine gelince hafif yukarı kalkma efekti */
+    transform: translateY(-5px);
 }
 
 .feature-card .icon {
@@ -347,7 +348,6 @@ body {
     margin-bottom: 15px;
     color: var(--white);
     letter-spacing: 3px;
-    
 }
 
 .cta-section p {
@@ -355,6 +355,7 @@ body {
     color: var(--white);
     letter-spacing: 1.5px;
 }
+
 .cta-section .btn {
     position: relative;
 }
@@ -373,12 +374,13 @@ body {
 }
 
 .cta-section .btn:hover {
-    text-decoration: none; /* Genel a:hover kuralından gelen sabit alt çizgiyi kapatır */
+    text-decoration: none;
 }
 
 .cta-section .btn:hover::after {
     transform: scaleX(1);
 }
+
 /* ==========================================================================
    6. FOOTER (SİTE ALTI)
    ========================================================================== */
@@ -394,12 +396,9 @@ body {
     color: #bdc3c7;
 }
 
-
 /* ==========================================================================
-   5.3. MENÜ SAYFASI (AÇILIR KAPANIR AKORDİYON LİSTE) STİLLERİ (ÖMER ÖZENİR)
+   7. MENÜ SAYFASI (ARAMA, FİLTRE VE AKORDİYON LİSTE) - ÖMER ÖZENİR
    ========================================================================== */
-
-/* Arama ve Filtreleme */
 .filter-section {
     margin-bottom: 35px;
 }
@@ -425,13 +424,13 @@ body {
     position: absolute;
     left: 16px;
     font-size: 1.05rem;
-    pointer-events: none; /* İkona tıklanınca yazı kutusu aktif olsun */
+    pointer-events: none;
     opacity: 0.7;
 }
 
 .search-box input {
     width: 100%;
-    padding: 13px 42px 13px 44px; /* Sol: büyüteç payı, Sağ: X butonu payı */
+    padding: 13px 42px 13px 44px;
     font-size: 1rem;
     font-family: var(--font-main);
     border: 2px solid var(--border-color);
@@ -525,16 +524,7 @@ body {
     border: none;
 }
 
-@media (max-width: 600px) {
-    .search-box {
-        flex-direction: column;
-    }
-
-    .search-submit-btn {
-        padding: 12px;
-    }
-}
-
+/* Kategori Filtre Butonları */
 .category-buttons {
     display: flex;
     justify-content: center;
@@ -543,6 +533,7 @@ body {
 }
 
 .filter-btn {
+    display: inline-block;
     padding: 9px 18px;
     background-color: var(--light-bg);
     border: 1px solid var(--border-color);
@@ -551,6 +542,7 @@ body {
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--dark-color);
+    text-decoration: none;
     cursor: pointer;
     transition: var(--transition);
 }
@@ -562,12 +554,28 @@ body {
     border-color: var(--primary-color);
 }
 
-/* Alt Alta Liste Kapsayıcısı */
+/* Kategori Bölüm Başlıkları ve Yemek Kartları */
 .menu-list-container {
     display: flex;
     flex-direction: column;
     gap: 30px;
     padding-bottom: 50px;
+}
+
+.category-section {
+    scroll-margin-top: 85px;
+    margin-bottom: 35px;
+}
+
+.category-title {
+    font-size: 1.6rem;
+    color: var(--dark-color);
+    border-left: 5px solid var(--primary-color);
+    padding: 8px 0 8px 12px;
+    margin-bottom: 20px;
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    border-radius: 0 6px 6px 0;
 }
 
 .food-list-item {
@@ -580,21 +588,14 @@ body {
 }
 
 .food-list-item:hover {
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-/* Üst Kısım: Görsel ve Ana Metinler */
 .food-main-info {
     display: flex;
     gap: 25px;
     padding: 25px;
-    background-color: #fff;
-}
-
-@media (max-width: 768px) {
-    .food-main-info {
-        flex-direction: column;
-    }
+    background-color: var(--white);
 }
 
 .food-img-wrapper {
@@ -604,19 +605,11 @@ body {
     flex-shrink: 0;
 }
 
-@media (max-width: 768px) {
-    .food-img-wrapper {
-        width: 100%;
-        height: 220px;
-    }
-}
-
 .food-img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* RESMİN GÖRÜNEN KISMINI AYARLAMA: */
-    object-position: 30% 33.9%; /* Varsayılan: Tam ortalar */
+    object-position: 30% 33.9%;
     border-radius: 8px;
 }
 
@@ -649,7 +642,7 @@ body {
 
 .title-price-row h2 {
     font-size: 1.5rem;
-    color: var(--dark-color);   
+    color: var(--dark-color);
 }
 
 .title-price-row .price {
@@ -663,6 +656,14 @@ body {
     margin-bottom: 15px;
     font-size: 0.98rem;
     text-align: left;
+}
+
+.food-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .portion-box {
@@ -683,34 +684,25 @@ body {
     cursor: pointer;
 }
 
-/* Kategori Bölüm Başlıkları ve Offset Ayarı */
-.category-section {
-    scroll-margin-top: 85px; /* Yapışkan header'ın altında kalmaması için dikey pay */
-    margin-bottom: 35px;
+.btn-detail-link {
+    padding: 9px 16px;
+    background-color: var(--dark-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
 }
 
-.category-title {
-    font-size: 1.6rem;
-    color: var(--dark-color);
-    border-left: 5px solid var(--primary-color);
-    padding-left: 12px;
-    margin-bottom: 20px;
-    background-color: var(--white);
-    box-shadow: var(--box-shadow);
-    padding-top: 8px;
-    padding-bottom: 8px;
-    border-radius: 0 6px 6px 0;
+.btn-detail-link:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
 }
 
-/* Filtre Butonları Baglantı Stili */
-.category-buttons .filter-btn {
-    text-decoration: none;
-    display: inline-block;
-}
-
-/* ==========================================================================
-   AÇILIR-KAPANIR AKORDİYON (DETAILS & SUMMARY) STİLLERİ
-   ========================================================================== */
+/* Açılır-Kapanır Akordiyon (Details & Summary) */
 .food-details-accordion {
     border-top: 1px solid var(--border-color);
     background-color: #fafbfc;
@@ -722,7 +714,7 @@ body {
     font-size: 0.95rem;
     color: var(--primary-color);
     cursor: pointer;
-    list-style: none; /* Varsayılan Chrome okunu gizle */
+    list-style: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -731,7 +723,7 @@ body {
 }
 
 .details-summary-btn::-webkit-details-marker {
-    display: none; /* Safari/Chrome varsayılan okunu gizle */
+    display: none;
 }
 
 .details-summary-btn:hover {
@@ -739,33 +731,31 @@ body {
     color: var(--primary-dark);
 }
 
-/* Detaylar açıldığında buton arka plan değişimi */
 .food-details-accordion[open] .details-summary-btn {
     border-bottom: 1px solid var(--border-color);
     background-color: #f8fafc;
 }
 
-/* Açılan İçerik Grid */
 .food-expanded-details {
     padding: 20px 25px;
     animation: fadeIn 0.3s ease-in-out;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-5px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .details-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 30px;
-}
-
-@media (max-width: 768px) {
-    .details-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 .details-grid h4 {
@@ -777,25 +767,6 @@ body {
     display: inline-block;
 }
 
-/* İçindekiler Listesi & Alerjenler */
-.ingredients-list {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 12px;
-}
-
-.ingredients-list li {
-    font-size: 0.9rem;
-    padding: 4px 0;
-    border-bottom: 1px dashed #e2e8f0;
-}
-
-.ingredients-list li::before {
-    content: "• ";
-    color: var(--primary-color);
-    font-weight: bold;
-}
-
 .allergen-box-sm {
     font-size: 0.85rem;
     background-color: #fff8e1;
@@ -804,54 +775,9 @@ body {
     border-left: 3px solid var(--secondary-color);
 }
 
-.badge {
-    padding: 2px 8px;
-    font-size: 0.75rem;
-    border-radius: 4px;
-    font-weight: 600;
-}
-
-.badge-warning {
-    background-color: #ffe082;
-    color: #5d4037;
-}
-
-.badge-info {
-    background-color: #bbdefb;
-    color: #0d47a1;
-}
-
-/* Besin Tablosu */
-.nutrition-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-}
-
-.nutrition-table th,
-.nutrition-table td {
-    padding: 6px 10px;
-    text-align: left;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.nutrition-table th {
-    background-color: var(--dark-color);
-    color: var(--white);
-}
-
-.nutrition-table tbody tr:nth-child(even) {
-    background-color: #ffffff;
-    transition: background-color 0.35s ease, box-shadow 0.35s ease;
-}
-.nutrition-table tbody tr:nth-child(odd) {
-    transition: background-color 0.35s ease, box-shadow 0.35s ease;
-}
-
 /* ==========================================================================
-   5.4. YEMEK DETAYİ VE BESİN DEĞERLERİ STİLLERİ (YUSUF PALA)
+   8. YEMEK DETAYI VE ORTAK BESİN/ALERJEN BİLEŞENLERİ - YUSUF PALA
    ========================================================================== */
-
 .food-detail-container {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -861,13 +787,6 @@ body {
     border-radius: 12px;
     box-shadow: var(--box-shadow);
     margin: 30px auto;
-}
-
-/* Mobil / Küçük Ekran Uyumluluğu */
-@media (max-width: 768px) {
-    .food-detail-container {
-        grid-template-columns: 1fr;
-    }
 }
 
 .detail-img {
@@ -889,13 +808,28 @@ body {
     margin-bottom: 10px;
 }
 
+.detail-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.detail-price {
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
 .dish-intro {
     color: #555;
     margin-bottom: 20px;
     font-size: 1.05rem;
+    text-align: left;
 }
 
-/* Porsiyon Seçim Kutusu */
 .portion-selector {
     background-color: var(--light-bg);
     padding: 15px;
@@ -916,7 +850,32 @@ body {
     cursor: pointer;
 }
 
-/* İçindekiler Listesi */
+.detail-page-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.detail-page-actions .btn {
+    flex: 1;
+    text-align: center;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+}
+
+.btn-back-menu {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: 1.5px solid var(--border-color);
+}
+
+.btn-back-menu:hover {
+    background-color: var(--dark-color);
+    color: var(--white);
+}
+
+/* Ortak İçindekiler Listesi (Menü & Detay) */
 .ingredients-block {
     margin-bottom: 30px;
 }
@@ -934,6 +893,7 @@ body {
 .ingredients-list {
     list-style-type: none;
     padding-left: 0;
+    margin-bottom: 12px;
 }
 
 .ingredients-list li {
@@ -951,7 +911,7 @@ body {
     left: 0;
 }
 
-/* Alerjen Kutusu */
+/* Alerjen Kutusu ve Ortak Rozetler */
 .allergen-box {
     margin-top: 20px;
     background-color: #fff8e1;
@@ -989,7 +949,7 @@ body {
     color: #0d47a1;
 }
 
-/* Besin Değerleri Tablosu */
+/* Ortak Besin Değerleri Tablosu (Menü & Detay) */
 .nutrition-table {
     width: 100%;
     border-collapse: collapse;
@@ -1010,6 +970,10 @@ body {
     font-weight: 600;
 }
 
+.nutrition-table tbody tr {
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
 .nutrition-table tbody tr:nth-child(even) {
     background-color: var(--light-bg);
 }
@@ -1021,12 +985,8 @@ body {
 }
 
 /* ==========================================================================
-   7. ŞUBE VE ÇALIŞMA SAATLERİ SAYFALARI (ENTEGRASYON)
-   Bu bölüm, kişisel CSS dosyasındaki sayfa bileşenlerini ortak tasarıma ekler.
-   Ana sitenin .container, header, navbar ve footer düzeni korunmuştur.
+   9. ŞUBE VE ÇALIŞMA SAATLERİ SAYFASI - MUHAMMET SÖYLEMEZ
    ========================================================================== */
-
-/* Sayfa başlıkları ve açıklamaları */
 h1 {
     color: var(--dark-color);
     font-size: 32px;
@@ -1047,9 +1007,19 @@ p {
     margin-bottom: 30px;
 }
 
-/* Çalışma saatleri ve şube tabloları.
-   Seçiciler .table-container içinde tutularak yemek/besin tablolarına
-   gereksiz genel tablo biçimi uygulanması önlenmiştir. */
+/* Genel bağlantılar */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Çalışma Saatleri Tablosu */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -1102,6 +1072,7 @@ p {
 .table-container table:not(.nutrition-table) tbody tr.weekend:hover,
 .branch-table tbody tr:hover {
     background-color: var(--secondary-color);
+    cursor: pointer;
 }
 
 .branch-table th:nth-child(1),
@@ -1119,12 +1090,6 @@ p {
     width: 25%;
 }
 
-.branch-table tbody tr:hover {
-    background-color: #c9a66b;
-    cursor: pointer;
-}
-
-/* Tablo başlığı */
 .table-container table:not(.nutrition-table) caption,
 .branch-table caption {
     font-size: 20px;
@@ -1133,7 +1098,6 @@ p {
     padding: 12px;
 }
 
-/* Bilgilendirme alanı */
 .info {
     background-color: #e2e8f0;
     color: var(--dark-color);
@@ -1145,19 +1109,7 @@ p {
     text-align: center;
 }
 
-/* Genel bağlantılar: menü navigasyonu kendi .navbar kurallarıyla korunur. */
-a {
-    color: var(--primary-color);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-a:hover {
-    color: var(--primary-dark);
-    text-decoration: underline;
-}
-
-/* Şube kartlarını bir arada tutan alan */
+/* Şube Kartları */
 .branch-list {
     display: flex;
     flex-direction: column;
@@ -1165,7 +1117,6 @@ a:hover {
     margin-top: 25px;
 }
 
-/* Her şubenin kart tasarımı */
 .branch-card {
     display: flex;
     align-items: stretch;
@@ -1224,10 +1175,10 @@ a:hover {
     color: var(--white);
     text-decoration: none;
 }
-/* ==========================================================================
-   8. ALT SAYFA BAŞLIĞI VE BAHŞİŞ KUTUSU (TIPBOX) SAYFASI STİLLERİ
-   ========================================================================== */
 
+/* ==========================================================================
+   10. ALT SAYFA BAŞLIĞI VE BAHŞİŞ KUTUSU (TIPBOX)
+   ========================================================================== */
 .page-header {
     background: linear-gradient(135deg, var(--dark-color), #1a252f);
     color: var(--white);
@@ -1257,6 +1208,10 @@ a:hover {
     grid-template-columns: 1.4fr 1fr;
     gap: 30px;
     align-items: start;
+}
+
+.tipbox-card {
+    max-width: 650px;
 }
 
 .tipbox-card,
@@ -1301,11 +1256,11 @@ a:hover {
     font-size: 0.95rem;
 }
 
-.tip-form-group textarea{
- min-width: 100%;
- max-width:100% ;
- max-height: 125px;
- min-height: 80px;
+.tip-form-group textarea {
+    min-width: 100%;
+    max-width: 100%;
+    max-height: 125px;
+    min-height: 80px;
 }
 
 .tip-control {
@@ -1350,7 +1305,7 @@ a:hover {
 
 .tip-preset-btn.active {
     background-color: var(--tipbox-color);
-    border-color: var(--tipbox-color);;
+    border-color: var(--tipbox-color);
     color: var(--white);
 }
 
@@ -1407,7 +1362,6 @@ a:hover {
     margin-bottom: 0;
 }
 
-/* Sağ Kolon Kartları */
 .tipbox-sidebar {
     display: flex;
     flex-direction: column;
@@ -1422,6 +1376,12 @@ a:hover {
     padding-bottom: 8px;
     border-bottom: 2px solid var(--primary-color);
 }
+
+.summary-list {
+    list-style: none;
+    padding: 0;
+}
+
 .summary-list li {
     display: flex;
     justify-content: space-between;
@@ -1476,116 +1436,13 @@ a:hover {
     font-style: italic;
 }
 
-/* Mobil uyumluluk */
-@media (max-width: 768px) {
-    .nav-container {
-        flex-direction: column;
-        gap: 12px;
-        padding: 12px 15px;
-    }
-        .navbar {
-        width: 100%;
-    }
-
-    .navbar ul li:first-child,
-    .navbar ul li:last-child {
-        margin-left: 0;
-    }
-    
-
-    .navbar ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .navbar a {
-        font-size: 0.9rem;
-        padding: 6px 10px;
-    }
-
-    .tipbox-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .tip-row-2 {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .tip-presets {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .table-container table:not(.nutrition-table),
-    .branch-table {
-        width: 100%;
-        min-width: 500px;
-    }
-
-    h1 {
-        font-size: 24px;
-    }
-
-    h2 {
-        font-size: 20px;
-    }
-
-    p {
-        font-size: 14px;
-    }
-
-    .branch-card {
-        flex-direction: column;
-    }
-
-    .branch-image {
-        width: 100%;
-        height: 220px;
-        min-height: 0;
-    }
-
-    .branch-details {
-        padding: 18px;
-    }
-
-    .branch-details h3 {
-        font-size: 20px;
-    }
-}
-
-/* TipBox Küçük Ekran Uyumluluğu */
-@media (max-width: 480px) {
-    .page-header {
-        padding: 32px 15px;
-    }
-
-    .page-header h1 {
-        font-size: 1.65rem;
-    }
-
-    .tipbox-card,
-    .tipbox-summary-card,
-    .tipbox-wall-card {
-        padding: 18px;
-    }
-
-    .tip-presets {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
 /* ==========================================================================
-   9. REZERVASYON SAYFASI STİLLERİ
-   Renkler ve ölçüler yukarıdaki :root değişkenlerinden alınmıştır.
+   11. REZERVASYON SAYFASI - ASLI KARAYİĞİT
    ========================================================================== */
-
 .rezervasyon-wrapper {
     padding-bottom: 60px;
 }
 
-/* Formu ve özeti içine alan beyaz kart (TipBox kartlarıyla aynı görünüm) */
 .rezervasyon-card {
     max-width: 720px;
     margin: 0 auto;
@@ -1609,7 +1466,6 @@ a:hover {
     margin-bottom: 24px;
 }
 
-/* İki alanı yan yana dizer */
 .rez-satir {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1628,14 +1484,13 @@ a:hover {
     font-size: 0.95rem;
 }
 
-.rez-grup #notlar{
- max-width: 100%;
- min-width: 100%;
- max-height: 120px;
- min-height: 80px;
+.rez-grup #notlar {
+    max-width: 100%;
+    min-width: 100%;
+    max-height: 120px;
+    min-height: 80px;
 }
 
-/* Input, select ve textarea için ortak kutu görünümü */
 .rez-kutu {
     width: 100%;
     padding: 11px 14px;
@@ -1653,7 +1508,6 @@ a:hover {
     box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
 }
 
-/* Hata uyarısı (kırmızı küçük yazı) */
 .rez-hata {
     display: block;
     color: var(--primary-color);
@@ -1669,7 +1523,6 @@ a:hover {
     margin-top: 6px;
 }
 
-/* "Rezervasyonunuz Onaylandı" yeşil kutusu */
 .rez-onay-kutu {
     margin-bottom: 24px;
     padding: 18px;
@@ -1691,7 +1544,6 @@ a:hover {
     margin-bottom: 0;
 }
 
-/* Özet listesi (summary-list sınıfının rezervasyondaki ayarları) */
 .rezervasyon-card .summary-list {
     margin: 10px 0 0;
 }
@@ -1701,96 +1553,11 @@ a:hover {
     margin-left: 15px;
 }
 
-/* Mobil uyumluluk: küçük ekranda alanlar alt alta */
-@media (max-width: 600px) {
-    .rez-satir {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .rezervasyon-card {
-        padding: 20px;
-    }
-}
-
-/* Menü Kartı Alt Satır: Porsiyon + Detay Sayfası Butonu */
-.food-card-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.btn-detail-link {
-    padding: 9px 16px;
-    background-color: var(--dark-color);
-    color: var(--white);
-    border: none;
-    border-radius: 6px;
-    font-family: var(--font-main);
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.btn-detail-link:hover {
-    background-color: var(--primary-color);
-    transform: translateY(-2px);
-}
-
-/* Yemek Detay Sayfası Başlık + Fiyat Satırı ve Aksiyon Butonları */
-.detail-title-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 10px;
-}
-
-.detail-price {
-    font-size: 1.7rem;
-    font-weight: bold;
-    color: var(--primary-color);
-    white-space: nowrap;
-}
-
-.dish-intro {
-    text-align: left;
-}
-
-.detail-page-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-    flex-wrap: wrap;
-}
-
-.detail-page-actions .btn {
-    flex: 1;
-    text-align: center;
-    padding: 11px 16px;
-    font-size: 0.95rem;
-}
-
-.btn-back-menu {
-    background-color: var(--primary-color);
-    color: var(--white);
-    border: 1.5px solid var(--border-color);
-}
-
-.btn-back-menu:hover {
-    background-color: var(--dark-color);
-    color: var(--white);
-}
-
-
 /* ==========================================================================
-   10. EK RESPONSIVE DÜZELTMELER (TABLET VE MOBİL CİLA)
+   12. RESPONSIVE (TABLET VE MOBİL UYUMLULUK)
    ========================================================================== */
 
-/* Tablet aralığında üst menünün sıkışmasını önler */
+/* Büyük Tablet ve Küçük Dizüstü (<= 960px) */
 @media (max-width: 960px) {
     .nav-container {
         flex-direction: column;
@@ -1814,10 +1581,56 @@ a:hover {
     }
 }
 
+/* Tablet (<= 768px) */
+@media (max-width: 768px) {
+    .navbar a {
+        font-size: 0.9rem;
+        padding: 6px 10px;
+    }
 
+    .food-main-info {
+        flex-direction: column;
+    }
 
-/* Mobil cihazlar için başlık, buton ve taşma korumaları */
+    .food-img-wrapper {
+        width: 100%;
+        height: 220px;
+    }
+
+    .details-grid,
+    .food-detail-container,
+    .tipbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tipbox-card {
+        max-width: 100%;
+    }
+
+    .tip-row-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .tip-presets {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobil (<= 600px) */
 @media (max-width: 600px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
     .hero {
         padding: 75px 16px;
     }
@@ -1841,6 +1654,14 @@ a:hover {
 
     .btn-secondary {
         margin-left: 0;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-submit-btn {
+        padding: 12px;
     }
 
     .title-price-row,
@@ -1878,5 +1699,59 @@ a:hover {
 
     .detail-img {
         height: 240px;
+    }
+
+    .table-container table:not(.nutrition-table),
+    .branch-table {
+        width: 100%;
+        min-width: 500px;
+    }
+
+    .branch-card {
+        flex-direction: column;
+    }
+
+    .branch-image {
+        width: 100%;
+        height: 220px;
+        min-height: 0;
+    }
+
+    .branch-details {
+        padding: 18px;
+    }
+
+    .branch-details h3 {
+        font-size: 20px;
+    }
+
+    .rez-satir {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .rezervasyon-card {
+        padding: 20px;
+    }
+}
+
+/* Küçük Mobil Ekranlar (<= 480px) */
+@media (max-width: 480px) {
+    .page-header {
+        padding: 32px 15px;
+    }
+
+    .page-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .tipbox-card,
+    .tipbox-summary-card,
+    .tipbox-wall-card {
+        padding: 18px;
+    }
+
+    .tip-presets {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
