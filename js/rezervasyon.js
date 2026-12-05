@@ -1,8 +1,15 @@
 const form = document.getElementById("rezervasyonFormu");
 
-// Bugünün tarihi (örn: 2026-12-01). Takvimde geçmiş günleri kapatır.
 const bugun = new Date().toLocaleDateString("en-CA");
-document.getElementById("tarih").min = bugun;
+
+// Bugüne 3 ay ekleyerek en geç rezervasyon tarihini hesapla
+const sinirTarih = new Date();
+sinirTarih.setMonth(sinirTarih.getMonth() + 3);
+const enGecTarih = sinirTarih.toLocaleDateString("en-CA");
+
+const tarihKutusu = document.getElementById("tarih");
+tarihKutusu.min = bugun;
+tarihKutusu.max = enGecTarih;
 
 let hataVar = false;
 
@@ -50,10 +57,12 @@ form.addEventListener("submit", function (olay) {
     if (saat === "") { hataYaz("saat", "Lütfen bir saat seçin."); }
 
     if (tarih === "") {
-        hataYaz("tarih", "Lütfen rezervasyon tarihini seçin.");
-    } else if (tarih < bugun) {   // 2026-12-05 gibi yazılar alfabetik karşılaştırılabilir
-        hataYaz("tarih", "Geçmiş bir tarih için rezervasyon yapılamaz.");
-    }
+    hataYaz("tarih", "Lütfen rezervasyon tarihini seçin.");
+} else if (tarih < bugun) {
+    hataYaz("tarih", "Geçmiş bir tarih için rezervasyon yapılamaz.");
+} else if (tarih > enGecTarih) {
+    hataYaz("tarih", "En fazla 3 ay ileriye kadar rezervasyon yapılabilir.");
+}
 
     // Hata varsa burada dur
     if (hataVar) {
