@@ -215,4 +215,4 @@ tumYemekKartlari.forEach((kart) => {
             window.location.href = 'yemek-detay.html?secili=1';
         });
     }
-});
+}); 
