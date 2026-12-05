@@ -93,4 +93,4 @@ form.addEventListener("submit", function (olay) {
     document.getElementById("formAlani").hidden = true;
     document.getElementById("onayAlani").hidden = false;
     document.getElementById("onayAlani").scrollIntoView();
-});
+}); 
